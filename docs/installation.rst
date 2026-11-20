@@ -46,13 +46,13 @@ Using ``uv``:
 Development Installation
 ------------------------
 
-Using ``pip``:
+Using ``pip`` (requires pip 25.1 or newer for dependency-group support):
 
 .. code-block:: bash
 
    git clone https://github.com/syedalimohsinbukhari/plotez.git
    cd plotez
-   pip install -e ".[dev]"
+   pip install -e . --group dev
 
 Using ``uv`` (recommended):
 

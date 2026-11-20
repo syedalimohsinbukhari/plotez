@@ -70,7 +70,9 @@ pip install -e .
 ### Development Installation
 
 ```bash
-pip install -e ".[dev]"
+pip install -e . --group dev   # pip >= 25.1
+# or
+uv sync --group dev
 ```
 
 ## Quick Start

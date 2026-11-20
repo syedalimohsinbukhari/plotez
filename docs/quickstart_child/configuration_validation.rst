@@ -44,18 +44,23 @@ resolves them.
 Shorthand Helpers
 -----------------
 
-``lpc``, ``epc``, ``ebc``, ``spc``, and ``hgc`` are factory functions that accept familiar matplotlib aliases such as
-``c``, ``lw``, ``ls``, ``ms``, ``mec``, and ``mfc`` and return the corresponding config object.
+``lpc``, ``epc``, ``ebc``, ``spc``, ``hgc``, and ``bpc`` are factory functions that accept familiar matplotlib aliases
+such as ``c``, ``lw``, ``ls``, ``ms``, ``mec``, and ``mfc`` and return the corresponding config object.
 
 .. code-block:: python
 
-   from plotez import lpc, epc, ebc, spc, hgc
+   from plotez import lpc, epc, ebc, spc, hgc, bpc
 
    line = lpc(c='steelblue', lw=2, ls='--', marker='o', ms=4)
    ep = epc(c='darkblue', ls=':', lw=2, marker='d', ms=6, capsize=8, elinewidth=2, ecolor='red')
    band = ebc(c='cyan', alpha=0.3, ec='k', ls='--', hatch='/')
    dots = spc(c='orange', s=40, alpha=0.7, marker='^')
    hist = hgc(bins=40, c='steelblue', ec='white', alpha=0.8)
+   bars = bpc(fc='steelblue', ec='black', lw=1.5, alpha=0.8)
+
+The wrappers, the ``populate()`` methods, and plain ``dict`` configs all resolve aliases the same way. Giving a
+parameter together with its alias (``c`` and ``color``, say) raises a ``TypeError``, as it does in matplotlib, instead
+of silently picking one.
 
 See the :ref:`shorthand-key-reference` for every supported alias.
 
