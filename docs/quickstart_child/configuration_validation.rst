@@ -26,12 +26,14 @@ useful for one-off styling without an import:
 
    plot_xy(x, y, plot_config={"color": "steelblue", "linewidth": 2, "linestyle": "--"})
 
-For ``bar_config``, ``errorbar_config``, ``band_config``/``line_config``, and ``hist_config``, a dict is run
-through the matching config class's ``populate()``, so shorthand aliases (see :ref:`shorthand-key-reference`)
-resolve normally. For ``plot_config`` on ``plot_xy`` and its dual-axis/grid relatives, a dict is forwarded to
-matplotlib as-is — full parameter names always work; aliases like ``c``/``lw``/``ls`` happen to as well, but
-only because matplotlib's own ``Line2D``/``PathCollection`` recognize them natively, not because plotez
-resolves them.
+In every case the dict is run through the matching config class's ``populate()``, so shorthand aliases (see
+:ref:`shorthand-key-reference`) resolve normally and anything that is not a known field is forwarded to matplotlib.
+For ``plot_config`` on ``plot_xy`` and its dual-axis/grid relatives the class is ``ScatterPlotConfig`` when
+``is_scatter=True`` and ``LinePlotConfig`` otherwise, so ``{"c": "steelblue", "lw": 2}`` and ``lpc(c="steelblue", lw=2)``
+draw the same line.
+
+Passing something that is neither the expected config class, a ``dict`` nor ``None`` (a ``LinePlotConfig`` as
+``bar_config``, say) raises a ``ConfigurationError`` that names the argument, instead of being ignored.
 
 .. literalinclude:: ../../examples/rtd_images/RTD_E5-2_errorbar_customized.py
    :language: python
