@@ -56,16 +56,23 @@ from .typing import ArrayLike, Axes, AxesReturn, NDArray
 
 
 def _config_handler(
-    input_config: PlotEZConfig | dict[str, Any] | None, default_config: type[PlotEZConfig]
+    input_config: PlotEZConfig | dict[str, Any] | None, default_config: type[PlotEZConfig], name: str = "config"
 ) -> dict[str, Any]:
-    if isinstance(input_config, dict):
-        config = default_config.populate(input_config).get_dict()
-    elif isinstance(input_config, default_config):
-        config = input_config.get_dict()
-    else:
-        config = default_config().get_dict()
+    """Resolve a config argument (instance, plain ``dict`` or `None`) to the keyword dict handed to matplotlib.
 
-    return config
+    A ``dict`` goes through ``default_config.populate`` so shorthand aliases resolve; anything that is not a
+    ``default_config`` instance, a ``dict`` or `None` raises instead of being silently replaced by the defaults.
+    """
+    if input_config is None:
+        return default_config().get_dict()
+    if isinstance(input_config, dict):
+        return default_config.populate(input_config).get_dict()
+    if isinstance(input_config, default_config):
+        return input_config.get_dict()
+
+    raise ConfigurationError(
+        f"`{name}` must be a `{default_config.__name__}`, a `dict` or `None`, got `{type(input_config).__name__}`."
+    )
 
 
 def _fig_kwargs_handler(axis, fig_kwargs) -> Axes:
@@ -312,10 +319,8 @@ def plot_errorband(
     else:
         _, axis = plt.subplots(**(figure_kwargs or {}))
 
-    ebc = _config_handler(input_config=band_config, default_config=ErrorBandConfig)
-    if isinstance(line_config, dict):
-        line_config: LinePlotConfig = LinePlotConfig.populate(line_config)
-    l_conf = _config_handler(input_config=line_config, default_config=LinePlotConfig)
+    ebc = _config_handler(input_config=band_config, default_config=ErrorBandConfig, name="band_config")
+    l_conf = _config_handler(input_config=line_config, default_config=LinePlotConfig, name="line_config")
 
     if line:
         _data_label = data_label or l_conf.get("label") or None
@@ -405,7 +410,7 @@ def plot_errorbar(
     validate_equal_length(x, y, names=["x_data", "y_data"])
     x_err, y_err = errorbar_validation(x=x, y=y, x_err=x_err, y_err=y_err)
 
-    ebc = _config_handler(input_config=errorbar_config, default_config=ErrorPlotConfig)
+    ebc = _config_handler(input_config=errorbar_config, default_config=ErrorPlotConfig, name="errorbar_config")
 
     axis = _fig_kwargs_handler(axis=axis, fig_kwargs=figure_kwargs)
     axis.errorbar(x=x, y=y, xerr=x_err, yerr=y_err, label=data_label, **ebc)
@@ -460,8 +465,9 @@ def plot_two_column_file(
         If `True`, creates a scatter plot; otherwise, creates a line plot.
         Default is `False`.
     plot_config :
-        Configuration object for line or scatter styling.
-        If `None`, a default `LinePlotConfig` is used.
+        Configuration object for line or scatter styling, or a plain `dict` whose shorthand keys (`c`, `lw`, ...)
+        are resolved like in the matching config class's `populate()`.
+        If `None`, a default `LinePlotConfig` (`ScatterPlotConfig` when `is_scatter=True`) is used.
     figure_kwargs :
         Keyword arguments for creating the figure and axis when `axis` is not provided.
         Ignored if `axis` is provided.
@@ -541,8 +547,9 @@ def plot_xy(
         If `True`, creates a scatter plot; otherwise, creates a line plot.
         Default is `False`.
     plot_config :
-        Configuration object for line or scatter styling.
-        If `None`, a default `LinePlotConfig` is used.
+        Configuration object for line or scatter styling, or a plain `dict` whose shorthand keys (`c`, `lw`, ...)
+        are resolved like in the matching config class's `populate()`.
+        If `None`, a default `LinePlotConfig` (`ScatterPlotConfig` when `is_scatter=True`) is used.
     figure_kwargs :
         Keyword arguments for creating the figure and axis when `axis` is not provided.
         Ignored if `axis` is provided.
@@ -628,8 +635,9 @@ def plot_xyy(
         If `True`, creates a scatter plot; otherwise, creates a line plot.
         Default is `False`.
     plot_config :
-        Configuration object for line or scatter styling.
-        If `None`, a default `LinePlotConfig` is used.
+        Configuration object for line or scatter styling, or a plain `dict` whose shorthand keys (`c`, `lw`, ...)
+        are resolved like in the matching config class's `populate()`.
+        If `None`, a default `LinePlotConfig` (`ScatterPlotConfig` when `is_scatter=True`) is used.
     figure_kwargs :
         Keyword arguments for creating the figure and axis when `axis` is not provided.
         Ignored if `axis` is provided.
@@ -715,8 +723,9 @@ def plot_xxy(
         If `True`, creates a scatter plot; otherwise, creates a line plot.
         Default is `False`.
     plot_config :
-        Configuration object for line or scatter styling.
-        If `None`, a default `LinePlotConfig` is used.
+        Configuration object for line or scatter styling, or a plain `dict` whose shorthand keys (`c`, `lw`, ...)
+        are resolved like in the matching config class's `populate()`.
+        If `None`, a default `LinePlotConfig` (`ScatterPlotConfig` when `is_scatter=True`) is used.
     figure_kwargs :
         Keyword arguments for creating the figure and axis when `axis` is not provided.
         Ignored if `axis` is provided.
@@ -809,8 +818,9 @@ def plot_with_dual_axes(
         If `True`, creates a scatter plot; otherwise, creates a line plot.
         Default is `False`.
     plot_config :
-        Configuration object for line or scatter styling.
-        If `None`, a default `LinePlotConfig` is used.
+        Configuration object for line or scatter styling, or a plain `dict` whose shorthand keys (`c`, `lw`, ...)
+        are resolved like in the matching config class's `populate()`.
+        If `None`, a default `LinePlotConfig` (`ScatterPlotConfig` when `is_scatter=True`) is used.
     figure_kwargs :
         Keyword arguments for creating the figure and axis when `axis` is not provided.
         Ignored if `axis` is provided.
@@ -839,14 +849,19 @@ def plot_with_dual_axes(
     else:
         _, ax1 = plt.subplots(**(figure_kwargs or {}))
 
+    config_cls = ScatterPlotConfig if is_scatter else LinePlotConfig
     if isinstance(plot_config, dict):
-        plot_dict = plot_config
-    elif plot_config is not None:
+        # resolve shorthand keys (`c`, `lw`, ...) like every other `*_config` dict does
+        plot_dict = config_cls.populate(plot_config).get_dict()
+    elif isinstance(plot_config, LinePlotConfig | ScatterPlotConfig):
         plot_dict = plot_config.get_dict()
+    elif plot_config is None:
+        plot_dict = config_cls().get_dict()
     else:
-        plot_dict = ScatterPlotConfig().get_dict() if is_scatter else LinePlotConfig().get_dict()
-
-    assert isinstance(plot_dict, dict), "Something ain't right"
+        raise ConfigurationError(
+            "`plot_config` must be a `LinePlotConfig`, a `ScatterPlotConfig`, a `dict` or `None`, "
+            f"got `{type(plot_config).__name__}`."
+        )
 
     dict1 = {key: (value[0] if isinstance(value, list) else value) for key, value in plot_dict.items()}
     plot_or_scatter(axis=ax1, scatter=is_scatter)(x1_data, y1_data, label=x1y1_label, **dict1)
@@ -934,8 +949,9 @@ def two_subplots(
         If `True`, creates a scatter plot; otherwise, creates a line plot.
         Default is `False`.
     plot_config :
-        Configuration object for line or scatter styling.
-        If `None`, a default `LinePlotConfig` is used.
+        Configuration object for line or scatter styling, or a plain `dict` whose shorthand keys (`c`, `lw`, ...)
+        are resolved like in the matching config class's `populate()`.
+        If `None`, a default `LinePlotConfig` (`ScatterPlotConfig` when `is_scatter=True`) is used.
     figure_kwargs :
         Keyword arguments for creating the figure and axes.
         Passed directly to `plt.subplots`.
@@ -1021,7 +1037,9 @@ def n_plotter(
         If `True`, creates a scatter plot; otherwise, creates a line plot.
         Default is `False`.
     plot_config :
-        Configuration object for line or scatter styling. If `None`, a default `LinePlotConfig` is used.
+        Configuration object for line or scatter styling, or a plain `dict` whose shorthand keys (`c`, `lw`, ...)
+        are resolved like in the matching config class's `populate()`.
+        If `None`, a default `LinePlotConfig` (`ScatterPlotConfig` when `is_scatter=True`) is used.
     figure_kwargs :
         Keyword arguments for creating the figure and axes. Passed directly to `plt.subplots`.
 
@@ -1052,10 +1070,15 @@ def n_plotter(
             "Set `is_scatter=True` or pass a `LinePlotConfig` instead."
         )
 
-    if is_scatter:
-        plot_items = _config_handler(input_config=plot_config, default_config=ScatterPlotConfig)
+    if is_scatter and isinstance(plot_config, LinePlotConfig):
+        # Same leniency as `plot_with_dual_axes`: a line config styles scatter points through the fields they share.
+        plot_items = plot_config.get_dict()
     else:
-        plot_items = _config_handler(input_config=plot_config, default_config=LinePlotConfig)
+        plot_items = _config_handler(
+            input_config=plot_config,
+            default_config=ScatterPlotConfig if is_scatter else LinePlotConfig,
+            name="plot_config",
+        )
 
     fig, axes = plt.subplots(nrows=n_rows, ncols=n_cols, **sp_dict, squeeze=False)
     flat_axes = axes.flatten()
@@ -1148,8 +1171,12 @@ def plot_density(
         hist_config = {**hist_config, "density": True}
     elif isinstance(hist_config, HistogramConfig):
         hist_config.density = True
-    else:
+    elif hist_config is None:
         hist_config = HistogramConfig(density=True)
+    else:
+        raise ConfigurationError(
+            f"`hist_config` must be a `HistogramConfig`, a `dict` or `None`, got `{type(hist_config).__name__}`."
+        )
 
     x_data = np.asarray(x_data)
 
@@ -1210,7 +1237,7 @@ def plot_hist(
     x = np.asarray(x_data)
     validate_1d(x, names=["x_data"])
 
-    hist_config = _config_handler(input_config=hist_config, default_config=HistogramConfig)
+    hist_config = _config_handler(input_config=hist_config, default_config=HistogramConfig, name="hist_config")
 
     if data_label and "label" in hist_config:
         raise ConfigurationError("Both `data_label` and `hist_config['label']` cannot be provided.")
@@ -1341,7 +1368,7 @@ def _bar_plot(x_data, y_data, x_label, y_label, plot_title, figure_kwargs, bar_c
 
     axis = _fig_kwargs_handler(axis=axis, fig_kwargs=figure_kwargs)
 
-    b_config = _config_handler(input_config=bar_config, default_config=BarPlotConfig)
+    b_config = _config_handler(input_config=bar_config, default_config=BarPlotConfig, name="bar_config")
     bar_fn = axis.bar if is_bar else axis.barh
     if not is_bar and "width" in b_config:
         # `barh` takes the bar length as `width`, so the thickness the config calls `width` is its `height`
