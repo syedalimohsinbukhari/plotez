@@ -8,6 +8,8 @@ import os
 
 from ._plotez_constants import SAVE_DPI, disable_style, enable_style, update_style
 from .backend.wrappers import (
+    bar_plot_configuration,
+    bpc,
     ebc,
     epc,
     error_band_configuration,
@@ -81,12 +83,14 @@ __all__ = [
     "error_band_configuration",
     "scatter_plot_configuration",
     "histogram_config",
+    "bar_plot_configuration",
     # Convenience / wrapper functions (short aliases)
     "lpc",
     "epc",
     "ebc",
     "spc",
     "hgc",
+    "bpc",
     # Style convention
     "update_style",
     "enable_style",

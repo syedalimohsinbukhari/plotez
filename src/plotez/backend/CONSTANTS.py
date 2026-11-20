@@ -25,4 +25,5 @@ BAR_PLOT_ATTRS = {"ec": "edgecolor", "lw": "linewidth", "fc": "color"}
 
 ERROR_BAND_ATTRS = {"c": "color", "ec": "edgecolor", "lw": "linewidth", "ls": "linestyle"}
 
-HIST_ATTRS = {"c": "color", "lw": "linewidth", "ec": "edgecolor"}
+# `ec`, `fc` and `lw` are matplotlib's own aliases for the histogram patches; `c` is plotez's shorthand for `color`
+HIST_ATTRS = {"c": "color", "lw": "linewidth", "ec": "edgecolor", "fc": "facecolor"}

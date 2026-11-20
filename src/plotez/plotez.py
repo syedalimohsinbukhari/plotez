@@ -1343,6 +1343,9 @@ def _bar_plot(x_data, y_data, x_label, y_label, plot_title, figure_kwargs, bar_c
 
     b_config = _config_handler(input_config=bar_config, default_config=BarPlotConfig)
     bar_fn = axis.bar if is_bar else axis.barh
+    if not is_bar and "width" in b_config:
+        # `barh` takes the bar length as `width`, so the thickness the config calls `width` is its `height`
+        b_config["height"] = b_config.pop("width")
 
     if any(isinstance(v, list) for v in b_config.values()):
         n = len(x_data)

@@ -1,12 +1,28 @@
-"""Created on Mar 07 20:32:48 2026."""
+"""
+Created on Mar 07 20:32:48 2026.
 
-from typing import Literal
+Factory functions for the config classes. Every wrapper builds its config through the matching
+``<Config>.populate`` (see :func:`_from_params`), so a wrapper and the equivalent dictionary always resolve shorthand
+keys the same way, including raising a ``TypeError`` when a parameter is given together with its alias.
+"""
+
+from typing import Any, Literal
 
 from plotez.typing import HatchStyle
 
-from ..configurations import ErrorBandConfig, ErrorPlotConfig, HistogramConfig, LinePlotConfig, ScatterPlotConfig
+from ..backend.base_config import PlotEZConfig
+from ..configurations import (
+    BarPlotConfig,
+    ErrorBandConfig,
+    ErrorPlotConfig,
+    HistogramConfig,
+    LinePlotConfig,
+    ScatterPlotConfig,
+)
 
 __all__ = [
+    "bar_plot_configuration",
+    "bpc",
     "ebc",
     "epc",
     "error_band_configuration",
@@ -18,6 +34,32 @@ __all__ = [
     "scatter_plot_configuration",
     "spc",
 ]
+
+
+def _from_params(config_cls: type[PlotEZConfig], params: dict[str, Any], kwargs: dict[str, Any]):
+    """
+    Build ``config_cls`` from a wrapper's explicit parameters and its extra keyword arguments.
+
+    Parameters
+    ----------
+    config_cls :
+        The config class whose ``populate`` resolves the shorthand keys.
+    params :
+        The wrapper's named parameters; the ones left as `None` are dropped.
+    kwargs :
+        The wrapper's ``**kwargs``, kept as given.
+
+    Returns
+    -------
+    PlotEZConfig
+        An instance of ``config_cls``.
+
+    Raises
+    ------
+    TypeError
+        If a parameter and its alias are both given (e.g. ``c`` in ``params`` and ``color`` in ``kwargs``).
+    """
+    return config_cls.populate({**{k: v for k, v in params.items() if v is not None}, **kwargs})
 
 
 def line_plot_configuration(
@@ -62,19 +104,24 @@ def line_plot_configuration(
     -------
     LinePlotConfig
         Configuration object for line plots.
+
+    Raises
+    ------
+    TypeError
+        If a parameter and its full matplotlib name are both given (e.g. ``c`` and ``color``).
     """
-    return LinePlotConfig(
-        color=c,
-        linewidth=lw,
-        linestyle=ls,
-        alpha=alpha,
-        marker=marker,
-        markersize=ms,
-        markeredgecolor=mec,
-        markerfacecolor=mfc,
-        markeredgewidth=mew,
-        _extra=kwargs,
-    )
+    params = {
+        "c": c,
+        "lw": lw,
+        "ls": ls,
+        "alpha": alpha,
+        "marker": marker,
+        "ms": ms,
+        "mfc": mfc,
+        "mec": mec,
+        "mew": mew,
+    }
+    return _from_params(LinePlotConfig, params, kwargs)
 
 
 def error_band_configuration(
@@ -116,18 +163,23 @@ def error_band_configuration(
     -------
     ErrorBandConfig
         Configuration object for error bands.
+
+    Raises
+    ------
+    TypeError
+        If a parameter and its full matplotlib name are both given (e.g. ``c`` and ``color``).
     """
-    return ErrorBandConfig(
-        color=c,
-        alpha=alpha,
-        linewidth=lw,
-        edgecolor=ec,
-        linestyle=ls,
-        hatch=hatch,
-        interpolate=interpolate,
-        step=step,
-        _extra=kwargs,
-    )
+    params = {
+        "c": c,
+        "alpha": alpha,
+        "lw": lw,
+        "ec": ec,
+        "ls": ls,
+        "hatch": hatch,
+        "interpolate": interpolate,
+        "step": step,
+    }
+    return _from_params(ErrorBandConfig, params, kwargs)
 
 
 def error_plot_configuration(
@@ -144,6 +196,7 @@ def error_plot_configuration(
     capsize: float | None = None,
     capthick: float | None = None,
     errorevery: int | tuple | None = None,
+    mew: float | None = None,
     **kwargs,
 ):
     """
@@ -177,6 +230,8 @@ def error_plot_configuration(
         Thickness of error bar caps.
     errorevery :
         Draw error bars on a subset of data points.
+    mew :
+        Marker-edge width.
     **kwargs :
         Additional keyword arguments passed to the underlying errorbar function.
 
@@ -184,23 +239,29 @@ def error_plot_configuration(
     -------
     ErrorPlotConfig
         Configuration object for error bar plots.
+
+    Raises
+    ------
+    TypeError
+        If a parameter and its full matplotlib name are both given (e.g. ``c`` and ``color``).
     """
-    return ErrorPlotConfig(
-        color=c,
-        linewidth=lw,
-        linestyle=ls,
-        alpha=alpha,
-        ecolor=ecolor,
-        elinewidth=elinewidth,
-        marker=marker,
-        markersize=ms,
-        markeredgecolor=mec,
-        markerfacecolor=mfc,
-        capsize=capsize,
-        capthick=capthick,
-        errorevery=errorevery,
-        _extra=kwargs,
-    )
+    params = {
+        "c": c,
+        "lw": lw,
+        "ls": ls,
+        "alpha": alpha,
+        "ecolor": ecolor,
+        "elinewidth": elinewidth,
+        "marker": marker,
+        "ms": ms,
+        "mfc": mfc,
+        "mec": mec,
+        "mew": mew,
+        "capsize": capsize,
+        "capthick": capthick,
+        "errorevery": errorevery,
+    }
+    return _from_params(ErrorPlotConfig, params, kwargs)
 
 
 def scatter_plot_configuration(
@@ -239,10 +300,14 @@ def scatter_plot_configuration(
     -------
     ScatterPlotConfig
         Configuration object for scatter plots.
+
+    Raises
+    ------
+    TypeError
+        If a parameter and its full matplotlib name are both given (e.g. ``c`` and ``color``).
     """
-    return ScatterPlotConfig(
-        color=c, s=s, alpha=alpha, marker=marker, cmap=cmap, edgecolors=ec, facecolors=fc, _extra=kwargs
-    )
+    params = {"c": c, "s": s, "alpha": alpha, "marker": marker, "cmap": cmap, "ec": ec, "fc": fc}
+    return _from_params(ScatterPlotConfig, params, kwargs)
 
 
 def histogram_config(
@@ -257,6 +322,10 @@ def histogram_config(
     orientation: str | None = None,
     cumulative: bool | None = None,
     hatch: HatchStyle | None = None,
+    c: str | None = None,
+    ec: str | None = None,
+    fc: str | None = None,
+    lw: float | None = None,
     **kwargs,
 ):
     """
@@ -286,6 +355,14 @@ def histogram_config(
         If `True`, each bin gives the counts in that bin plus all bins for smaller values.
     hatch :
         Hatching pattern (e.g., '/', '|', '-', '+', 'x').
+    c :
+        Shorthand for ``color`` (plotez shorthand; matplotlib's ``hist`` has no ``c``).
+    ec :
+        Shorthand for ``edgecolor``.
+    fc :
+        Shorthand for ``facecolor``.
+    lw :
+        Shorthand for ``linewidth``.
     **kwargs :
         Additional keyword arguments passed to the underlying histogram function.
 
@@ -293,21 +370,93 @@ def histogram_config(
     -------
     HistogramConfig
         Configuration object for histogram plots.
+
+    Raises
+    ------
+    TypeError
+        If a parameter and its shorthand are both given (e.g. ``edgecolor`` and ``ec``).
     """
-    return HistogramConfig(
-        bins=bins,
-        density=density,
-        histtype=histtype,
-        color=color,
-        alpha=alpha,
-        edgecolor=edgecolor,
-        facecolor=facecolor,
-        linewidth=linewidth,
-        orientation=orientation,
-        cumulative=cumulative,
-        hatch=hatch,
-        _extra=kwargs,
-    )
+    params = {
+        "bins": bins,
+        "density": density,
+        "histtype": histtype,
+        "color": color,
+        "alpha": alpha,
+        "edgecolor": edgecolor,
+        "facecolor": facecolor,
+        "linewidth": linewidth,
+        "orientation": orientation,
+        "cumulative": cumulative,
+        "hatch": hatch,
+        "c": c,
+        "ec": ec,
+        "fc": fc,
+        "lw": lw,
+    }
+    return _from_params(HistogramConfig, params, kwargs)
+
+
+def bar_plot_configuration(
+    fc: str | list[str] | None = None,
+    ec: str | list[str] | None = None,
+    lw: float | list[float] | None = None,
+    alpha: float | list[float] | None = None,
+    width: float | list[float] | None = None,
+    align: Literal["center", "edge"] | None = None,
+    capsize: float | None = None,
+    ecolor: str | None = None,
+    hatch: HatchStyle | list[HatchStyle] | None = None,
+    **kwargs,
+):
+    """
+    Create a configuration object for bar and horizontal bar plots.
+
+    Parameters
+    ----------
+    fc :
+        Bar face color(s). Stored as ``color``. A list styles each bar individually.
+    ec :
+        Bar edge color(s). A list styles each bar individually.
+    lw :
+        Bar edge line width(s). A list styles each bar individually.
+    alpha :
+        Transparency level (0.0 to 1.0). A list styles each bar individually.
+    width :
+        Bar width(s) for ``plot_bar``; ``plot_barh`` uses it as the bar height.
+        A list styles each bar individually.
+    align :
+        Alignment of the bars to the category positions, ``'center'`` or ``'edge'``.
+    capsize :
+        Length of the error-bar caps, in points.
+    ecolor :
+        Color of the error bars.
+    hatch :
+        Hatching pattern (e.g., '/', '|', '-', '+', 'x'). A list styles each bar individually.
+    **kwargs :
+        Additional keyword arguments passed to the underlying bar function.
+
+    Returns
+    -------
+    BarPlotConfig
+        Configuration object for bar plots.
+
+    Raises
+    ------
+    TypeError
+        If a parameter and its full matplotlib name are both given (e.g. ``fc`` and ``color``).
+    """
+    params = {
+        "fc": fc,
+        "ec": ec,
+        "lw": lw,
+        "alpha": alpha,
+        "width": width,
+        "align": align,
+        "capsize": capsize,
+        "ecolor": ecolor,
+        "hatch": hatch,
+    }
+    return _from_params(BarPlotConfig, params, kwargs)
 
 
 lpc = line_plot_configuration
@@ -315,3 +464,4 @@ epc = error_plot_configuration
 ebc = error_band_configuration
 spc = scatter_plot_configuration
 hgc = histogram_config
+bpc = bar_plot_configuration
