@@ -25,6 +25,7 @@ Starting with v0.3.3, each release lists incompatible API or behavior changes un
 - **`c`, `ec`, `fc` and `lw` on `hgc`**: Plus `fc` for `facecolor` in `HistogramConfig.populate()` and `dict` configs.
 - **`mew` on `epc`**: Already accepted by `ErrorPlotConfig.populate()`.
 - **`None` entries in `axis_labels`**: `plot_with_dual_axes` keeps or fills those labels individually.
+- **Python 3.13 and 3.14**: Tested in CI.
 - **Parallel example runner**: `run_examples.py` runs up to 4 examples at the same time; set the number with `--jobs`.
 
 ### Changed
@@ -35,6 +36,7 @@ Starting with v0.3.3, each release lists incompatible API or behavior changes un
 
 ### Fixed
 
+- **Python 3.14**: Every config wrapper and `dict` config raised `KeyError: '__annotations__'`.
 - **`hgc(c=...)`**: Raised `AttributeError` in `plot_hist`.
 - **`plot_barh` with `width`**: `BarPlotConfig(width=...)` raised `TypeError`; it now sets the bar thickness.
 - **`plot_density` changed the caller's config**: It set `density=True` on the `HistogramConfig` it was given, so reusing that config in `plot_hist` gave a density plot.

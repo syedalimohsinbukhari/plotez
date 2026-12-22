@@ -3,7 +3,7 @@
 repos:
     # Black code formatter
     -   repo: https://github.com/psf/black
-        rev: 24.10.0
+        rev: 26.12.0
         hooks:
             -   id: black
                 args: [ --line-length=120, --color ]

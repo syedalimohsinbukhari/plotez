@@ -41,7 +41,7 @@ def _populate(cls_, dictionary: dict[str, Any], mapping):
         mapped[name] = value
         given_as[name] = key
 
-    known_fields = cls_.__dict__["__annotations__"].keys() - {"_extra"}
+    known_fields = cls_.__dataclass_fields__.keys() - {"_extra"}
 
     known = {k: v for k, v in mapped.items() if k in known_fields}
     extra = {k: v for k, v in mapped.items() if k not in known_fields}
