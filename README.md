@@ -44,8 +44,8 @@ Create complex plots with minimal boilerplate code.
 
 | Item           | Status                                                                                  |
 |----------------|-----------------------------------------------------------------------------------------|
-| Latest version | v0.4.0                                                                                  |
-| Python support | 3.10 · 3.11 · 3.12                                                                      |
+| Latest version | v0.5.0                                                                                  |
+| Python support | 3.10 · 3.11 · 3.12 · 3.13 · 3.14                                                        |
 | Test coverage  | 85%+                                                                                    |
 | Type hints     | PEP 561 compliant (`py.typed`)                                                          |
 | Documentation  | [Read the Docs](https://plotez.readthedocs.io)                                          |
