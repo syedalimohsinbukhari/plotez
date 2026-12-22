@@ -339,7 +339,7 @@ import numpy as np
 
 from plotez import hgc, plot_hist
 
-rng = np.random.default_rng(42)
+rng = np.random.default_rng(1234)
 data = rng.normal(loc=0, scale=1, size=5000)
 
 h_cfg = hgc(bins=40, color="steelblue", ec="white", alpha=0.8)
@@ -406,7 +406,7 @@ import numpy as np
 import plotez
 from plotez import plot_errorbar
 
-rng = np.random.default_rng(7)
+rng = np.random.default_rng(1234)
 x = np.linspace(0, 10, 20)
 y = np.sin(x)
 y_err = 0.2 * rng.random(size=y.shape)

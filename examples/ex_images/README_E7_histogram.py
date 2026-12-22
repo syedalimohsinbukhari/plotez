@@ -5,7 +5,7 @@ import numpy as np
 
 from plotez import SAVE_DPI, hgc, plot_hist
 
-rng = np.random.default_rng(42)
+rng = np.random.default_rng(1234)
 data = rng.normal(loc=0, scale=1, size=5000)
 
 h_cfg = hgc(bins=40, color="steelblue", ec="white", alpha=0.8)

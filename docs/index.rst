@@ -53,7 +53,8 @@ Quick Example
    # Error bar plot with enhanced styling using the epc() convenience wrapper
    x_sparse = np.linspace(0, 10, 20)
    y_sparse = np.sin(x_sparse)
-   y_err = 0.1 * np.random.rand(len(y_sparse))
+   rng = np.random.default_rng(1234)
+   y_err = 0.1 * rng.random(size=y_sparse.shape)
 
    ep = epc(
        ls='-',

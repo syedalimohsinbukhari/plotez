@@ -31,16 +31,20 @@ def sample_y2_data() -> np.ndarray:
 
 
 @pytest.fixture
-def sample_x_err() -> np.ndarray:
+def rng() -> np.random.Generator:
+    """Provide the one random generator of a test, built from the master seed (see `CLAUDE.md`)."""
+    return np.random.default_rng(1234)
+
+
+@pytest.fixture
+def sample_x_err(rng) -> np.ndarray:
     """Generate sample x-error data for error bar testing."""
-    rng = np.random.default_rng(42)
     return 0.1 * rng.random(50)
 
 
 @pytest.fixture
-def sample_y_err() -> np.ndarray:
+def sample_y_err(rng) -> np.ndarray:
     """Generate sample y-error data for error bar testing."""
-    rng = np.random.default_rng(42)
     return 0.2 * rng.random(50)
 
 

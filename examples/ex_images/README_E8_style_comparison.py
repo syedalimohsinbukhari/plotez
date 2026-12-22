@@ -6,7 +6,7 @@ import numpy as np
 import plotez
 from plotez import SAVE_DPI, plot_errorbar
 
-rng = np.random.default_rng(7)
+rng = np.random.default_rng(1234)
 x = np.linspace(0, 10, 20)
 y = np.sin(x)
 y_err = 0.2 * rng.random(size=y.shape)

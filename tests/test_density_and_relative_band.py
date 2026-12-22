@@ -125,8 +125,7 @@ class TestPlotDensity:
     """Tests for plot_density."""
 
     @pytest.fixture
-    def data(self):
-        rng = np.random.default_rng(0)
+    def data(self, rng):
         return rng.normal(size=200)
 
     def test_returns_axes(self, data):
