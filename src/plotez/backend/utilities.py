@@ -9,10 +9,12 @@ from __future__ import annotations
 import warnings
 
 __all__ = [
+    "apply_axis_text",
     "dual_axes_data_validation",
     "error_band_validation",
     "error_offset_validation",
     "errorbar_validation",
+    "label_or_default",
     "plot_or_scatter",
     "validate_1d",
     "validate_equal_length",
@@ -30,6 +32,62 @@ from ..errors import (
     TwinYDataError,
 )
 from ..typing import ArrayLike, Axes, NDArray
+
+
+def label_or_default(label: str | None, existing: str, default: str) -> str | None:
+    """Decide which text an axis label gets.
+
+    Parameters
+    ----------
+    label :
+        The text the caller asked for. Any string wins, including `""`, which blanks the label.
+    existing :
+        The text the axis carries already.
+    default :
+        The fallback for an axis without a label.
+
+    Returns
+    -------
+    str or None
+        The text to set, or `None` if the existing label must be left alone.
+    """
+    if label is not None:
+        return label
+    return None if existing else default
+
+
+def apply_axis_text(
+    axis: Axes,
+    x_label: str | None,
+    y_label: str | None,
+    title: str | None,
+    x_default: str = "X",
+    y_default: str = "Y",
+) -> None:
+    """Set the labels and title of an axis without replacing text the caller did not ask to change.
+
+    Kept text is not set again: matplotlib's setters reset the font size and position of the text they are given.
+
+    Parameters
+    ----------
+    axis :
+        The axis to label.
+    x_label, y_label :
+        The axis labels. `None` keeps the existing label, or uses the default if there is none.
+    title :
+        The title. `None` leaves the title as it is, there is no default title.
+    x_default, y_default :
+        The labels used when neither the caller nor the axis provides one.
+    """
+    x_text = label_or_default(label=x_label, existing=axis.get_xlabel(), default=x_default)
+    y_text = label_or_default(label=y_label, existing=axis.get_ylabel(), default=y_default)
+
+    if x_text is not None:
+        axis.set_xlabel(x_text)
+    if y_text is not None:
+        axis.set_ylabel(y_text)
+    if title is not None:
+        axis.set_title(title)
 
 
 def dual_axes_data_validation(

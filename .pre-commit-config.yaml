@@ -1,78 +1,99 @@
 # Pre-commit hooks for code quality and formatting
 
 repos:
-  # Black code formatter
-  - repo: https://github.com/psf/black
-    rev: 24.10.0
-    hooks:
-      - id: black
-        args: [ --line-length=120, --color ]
-        language_version: python3
+    # Black code formatter
+    -   repo: https://github.com/psf/black
+        rev: 26.12.0
+        hooks:
+            -   id: black
+                args: [ --line-length=120, --color ]
+                language_version: python3
 
-#  # isort import organizer
-#  - repo: https://github.com/PyCQA/isort
-#    rev: 5.13.2
-#    hooks:
-#      - id: isort
-#        args: [ --profile=black, --line-length=120 ]
+    #  # isort import organizer
+    #  - repo: https://github.com/PyCQA/isort
+    #    rev: 5.13.2
+    #    hooks:
+    #      - id: isort
+    #        args: [ --profile=black, --line-length=120 ]
 
-  # flake8 linter
-  - repo: https://github.com/PyCQA/flake8
-    rev: 7.1.1
-    hooks:
-      - id: flake8
-        args:
-          - --max-line-length=120
-          - --extend-ignore=E203,W503,E402
-          - src/plotez/
-          - tests/
+    # flake8 linter
+    -   repo: https://github.com/PyCQA/flake8
+        rev: 7.1.1
+        hooks:
+            -   id: flake8
+                args:
+                    - --max-line-length=120
+                    - --extend-ignore=E203,W503,E402
+                    - src/plotez/
+                    - tests/
 
-  # pydocstyle for docstring quality
-  - repo: https://github.com/PyCQA/pydocstyle
-    rev: 6.3.0
-    hooks:
-      - id: pydocstyle
-        args: [ --convention=numpy, --add-ignore=D100,D104,D105,D107 ]
-        files: ^src/plotez/.*\.py$
-        additional_dependencies: [ tomli ]
+    # pydocstyle for docstring quality
+    -   repo: https://github.com/PyCQA/pydocstyle
+        rev: 6.3.0
+        hooks:
+            -   id: pydocstyle
+                args: [ --convention=numpy, --add-ignore=D100,D104,D105,D107 ]
+                files: ^src/plotez/.*\.py$
+                additional_dependencies: [ tomli ]
 
-  # General hooks
-  - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
-    hooks:
-      - id: trailing-whitespace
-      - id: end-of-file-fixer
-      - id: check-yaml
-      - id: check-toml
-      - id: check-merge-conflict
-      - id: debug-statements
+    # General hooks
+    -   repo: https://github.com/pre-commit/pre-commit-hooks
+        rev: v5.0.0
+        hooks:
+            -   id: trailing-whitespace
+            -   id: end-of-file-fixer
+            -   id: check-yaml
+            -   id: check-toml
+            -   id: check-merge-conflict
+            -   id: debug-statements
 
-  # pytest – run full test suite before every commit
-  - repo: local
-    hooks:
-      - id: pytest
-        name: pytest
-        entry: pytest
-        language: system
-        pass_filenames: false
-        always_run: true
+    # pytest – run full test suite before every commit
+    -   repo: local
+        hooks:
+            -   id: pytest
+                name: pytest
+                entry: pytest
+                language: system
+                pass_filenames: false
+                always_run: true
 
-  # Version sync check – README.md must mention the version from version.py
-  - repo: local
-    hooks:
-      - id: check-version-sync
-        name: check version sync (README vs version.py)
-        entry: python version_sync.py
-        language: system
-        pass_filenames: false
-        always_run: true
+    # Version sync check – README.md must mention the version from version.py
+    -   repo: local
+        hooks:
+            -   id: check-version-sync
+                name: check version sync (README vs version.py)
+                entry: python version_sync.py
+                language: system
+                pass_filenames: false
+                always_run: true
 
-  # uv – upgrade lock file, sync env, and re-export both requirement files
-  - repo: local
-    hooks:
-      - id: uv-export
-        name: uv lock --upgrade && uv sync && uv export > requirements[dev].txt && uv export --no-group dev > requirements.txt
-        entry: bash -c 'uv lock --upgrade && uv sync && uv export --no-hashes --format requirements-txt > "requirements[dev].txt" && uv export --no-hashes --format requirements-txt --no-group dev > requirements.txt'
-        language: system
-        pass_filenames: false
-        always_run: true
+    # README examples check – the code in README.md must match the scripts in examples/ex_images
+    -   repo: local
+        hooks:
+            -   id: check-readme-examples
+                name: check README examples (fix with `uvx --from cogapp --with black==26.12.0 cog -r README.md`)
+                entry: cog --check --diff README.md
+                language: python
+                additional_dependencies: [ cogapp==3.6.1, black==26.12.0 ]
+                pass_filenames: false
+                always_run: true
+
+    # Example images check – a changed example script must be committed together with its regenerated image
+    -   repo: local
+        hooks:
+            -   id: check-example-images
+                name: check example images (changed scripts need a regenerated image)
+                entry: python check_example_images.py
+                language: system
+                pass_filenames: false
+                always_run: true
+
+    # uv – upgrade lock file, sync env, and re-export both requirement files
+    -   repo: local
+        hooks:
+            -   id: uv-export
+                name: uv lock --upgrade && uv sync && uv export > requirements[dev].txt && uv export --no-group dev > requirements.txt
+                entry: bash -c 'uv lock --upgrade && uv sync && uv export --no-hashes --format requirements-txt > "requirements[dev].txt" && uv export --no-hashes --format requirements-txt --no-group dev > requirements.txt'
+                language: system
+                pass_filenames: false
+                always_run: true

@@ -27,6 +27,7 @@ Two Subplots
 
 ``two_subplots`` wraps ``n_plotter`` for the common two-panel case.
 Use ``orientation='h'`` for side-by-side or ``'v'`` for stacked; ``subplot_titles`` labels each panel individually.
+``plot_title`` sets a title for the whole figure; there is none by default.
 The return shape is ``(1, 2)`` for horizontal layouts and ``(2, 1)`` for vertical layouts.
 
 .. literalinclude:: ../../examples/rtd_images/RTD_E8_two_subplots.py
@@ -40,8 +41,8 @@ The return shape is ``(1, 2)`` for horizontal layouts and ``(2, 1)`` for vertica
 Arbitrary Grids
 ---------------
 
-``n_plotter`` handles arbitrary N x M grids. Config parameters passed as lists apply per subplot, cycling if the list
-is shorter than the panel count.
+``n_plotter`` handles arbitrary N x M grids.
+Config parameters passed as lists apply per subplot, cycling if the list is shorter than the panel count.
 
 .. literalinclude:: ../../examples/rtd_images/RTD_E9_grid_of_four.py
    :language: python
@@ -54,8 +55,7 @@ is shorter than the panel count.
 Shared Axes
 -----------
 
-Pass ``figure_kwargs={"sharex": True, "sharey": True}`` to lock axis ranges across all panels; redundant tick labels
-are hidden automatically.
+Pass ``figure_kwargs={"sharex": True, "sharey": True}`` to lock axis ranges across all panels; redundant tick labels are hidden automatically.
 
 .. literalinclude:: ../../examples/rtd_images/RTD_E10_shared_axes.py
    :language: python

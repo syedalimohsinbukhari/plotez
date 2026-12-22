@@ -139,7 +139,7 @@ class TestPlotXY:
         result = plot_xy(sample_x_data, sample_y_data)
         assert result.get_xlabel() == "X"
         assert result.get_ylabel() == "Y"
-        assert result.get_title() == "XY Plot"
+        assert result.get_title() == ""
 
     def test_plot_xy_data_label_creates_legend(self, sample_x_data, sample_y_data):
         """Test that explicit data_label creates a legend."""
@@ -197,7 +197,7 @@ class TestPlotXYY:
         assert ax1.get_xlabel() == "X"
         assert ax1.get_ylabel() == r"Y$_1$"
         assert ax2.get_ylabel() == r"Y$_2$"
-        assert ax1.get_title() == "XYY Plot"
+        assert ax1.get_title() == ""
 
 
 class TestPlotWithDualAxes:
@@ -862,9 +862,9 @@ class TestPlotBarh:
         assert isinstance(result, Axes)
 
     def test_barh_default_title(self):
-        """Default plot title is 'Horizontal Bar Plot'."""
+        """There is no default plot title."""
         ax = plot_barh(self.X, self.Y)
-        assert ax.get_title() == "Horizontal Bar Plot"
+        assert ax.get_title() == ""
 
     def test_barh_axis_labels_swapped(self):
         """For barh, x_label appears on the y-axis and y_label on the x-axis."""

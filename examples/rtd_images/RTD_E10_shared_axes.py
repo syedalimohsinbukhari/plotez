@@ -5,8 +5,6 @@ import numpy as np
 
 from plotez import SAVE_DPI, LinePlotConfig, n_plotter
 
-rng = np.random.default_rng(1234)
-
 x_data = [np.linspace(0, 10, 100) for _ in range(4)]
 y_data = [x * np.cos(x) for x in x_data]
 

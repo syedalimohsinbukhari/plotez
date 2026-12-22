@@ -22,15 +22,14 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering :: Visualization",
     "Intended Audience :: Science/Research",
 ]
 
 [tool.setuptools.dynamic]
 version = { attr = "plotez.version.__version__" }
-
-[tool.your_package.contacts]
-emails = ["ali.mohsin@ist.edu.pk", "syedali.b+github@outlook.com"]
 
 [dependency-groups]
 dev = [
@@ -54,7 +53,7 @@ dev = [
 [project.urls]
 Issues = "https://github.com/syedalimohsinbukhari/plotez/issues"
 Repository = "https://github.com/syedalimohsinbukhari/plotez/"
-Changelog = "https://github.com/syedalimohsinbukhari/plotez/blob/main/docs/CHANGELOG.md"
+Changelog = "https://github.com/syedalimohsinbukhari/plotez/blob/master/docs/CHANGELOG.md"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -62,7 +61,7 @@ testpaths = ["tests"]
 [tool.black]
 line-length = 120
 color = true
-target-version = ["py310", "py311", "py312"]
+target-version = ["py310", "py311", "py312", "py313", "py314"]
 include = '\.pyi?$'
 extend-exclude = '''
 /(

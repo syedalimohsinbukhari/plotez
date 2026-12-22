@@ -59,9 +59,8 @@ Type Aliases
 
 .. note::
 
-   ``AxesReturn`` describes single- and dual-axis plotting results:
-   ``Axes | tuple[Axes, Axes]``. Grid functions such as ``n_plotter`` and
-   ``two_subplots`` return a shaped ``NDArray`` of ``Axes`` directly.
+   ``AxesReturn`` describes single- and dual-axis plotting results: ``Axes | tuple[Axes, Axes]``.
+   Grid functions such as ``n_plotter`` and ``two_subplots`` return a shaped ``NDArray`` of ``Axes`` directly.
 
 .. automodule:: plotez.typing
    :members:

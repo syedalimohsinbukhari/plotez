@@ -11,16 +11,14 @@ from plotez.plotez import plot_hist
 
 
 @pytest.fixture
-def histogram_data() -> np.ndarray:
+def histogram_data(rng) -> np.ndarray:
     """Generate deterministic 1D data for histogram tests."""
-    rng = np.random.default_rng(1234)
     return rng.normal(size=200)
 
 
 @pytest.fixture
-def multi_histogram_data() -> np.ndarray:
+def multi_histogram_data(rng) -> np.ndarray:
     """Generate deterministic multi-series data for histogram tests."""
-    rng = np.random.default_rng(1234)
     z1 = rng.uniform(size=100)
     z2 = rng.normal(size=100)
     z3 = rng.exponential(size=100)
@@ -66,7 +64,7 @@ class TestPlotHistLabels:
 
         assert ax.get_xlabel() == "X"
         assert ax.get_ylabel() == "Counts"
-        assert ax.get_title() == "Histogram"
+        assert ax.get_title() == ""
 
     def test_auto_label_with_density_sets_ylabel_to_density(self, histogram_data):
         """Test that auto_label=True sets y_label to Density when density=True."""

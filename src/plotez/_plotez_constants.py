@@ -66,8 +66,7 @@ GRID_LINESTYLE = "--"
 def update_style(grid: bool = True):
     """Update style for publication-ready figures.
 
-    All values are driven by constants in grb_constants — a single source of truth.
-    Changing a constant there automatically updates every figure.
+    Changes matplotlib's global `rcParams`, so it applies to every figure created afterward.
 
     Parameters
     ----------
@@ -136,6 +135,6 @@ def enable_style(grid: bool = True):
 def disable_style():
     """Turn off plotez's styling convention, restoring matplotlib's own defaults.
 
-    Use this if you'd rather manage rcParams yourself after plotez has applied its convention on import.
+    This resets all of matplotlib's `rcParams`, including any you changed yourself.
     """
     plt.rcdefaults()

@@ -8,6 +8,13 @@ Plot Dispatch
 
 .. autofunction:: plotez.backend.utilities.plot_or_scatter
 
+Axis Text
+---------
+
+.. autofunction:: plotez.backend.utilities.apply_axis_text
+
+.. autofunction:: plotez.backend.utilities.label_or_default
+
 Validation
 ----------
 

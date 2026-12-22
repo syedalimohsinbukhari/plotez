@@ -25,10 +25,23 @@ def _populate(cls_, dictionary: dict[str, Any], mapping):
     -------
     instance :
         An instance of ``_class`` populated from the mapped dictionary.
-    """
-    mapped = {mapping.get(k, k): v for k, v in dictionary.items()}
 
-    known_fields = cls_.__dict__["__annotations__"].keys() - {"_extra"}
+    Raises
+    ------
+    TypeError
+        If two keys of ``dictionary`` resolve to the same parameter (e.g. ``edgecolor`` and ``ec``), as matplotlib
+        does for aliases of one another.
+    """
+    mapped: dict[str, Any] = {}
+    given_as: dict[str, str] = {}
+    for key, value in dictionary.items():
+        name = mapping.get(key, key)
+        if name in mapped:
+            raise TypeError(f"Got both {given_as[name]!r} and {key!r}, which are aliases of one another")
+        mapped[name] = value
+        given_as[name] = key
+
+    known_fields = cls_.__dataclass_fields__.keys() - {"_extra"}
 
     known = {k: v for k, v in mapped.items() if k in known_fields}
     extra = {k: v for k, v in mapped.items() if k not in known_fields}
@@ -162,5 +175,5 @@ class BarPlotConfig(PlotEZConfig):
 
     @classmethod
     def populate(cls, dictionary: dict[str, Any]) -> "BarPlotConfig":
-        """Create a ScatterPlotConfig instance from a dictionary, using a mapping for shorthand keys."""
+        """Create a BarPlotConfig instance from a dictionary, using a mapping for shorthand keys."""
         return _populate(cls_=cls, dictionary=dictionary, mapping=BAR_PLOT_ATTRS)
