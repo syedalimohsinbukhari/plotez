@@ -37,9 +37,8 @@ def show(name):
 ![GitHub OPEN PRs](https://img.shields.io/github/issues-pr/syedalimohsinbukhari/plotez?color=darkred)
 ![GitHub CLOSED PRs](https://img.shields.io/github/issues-pr-closed/syedalimohsinbukhari/plotez?color=darkgreen)
 
-`plotez` is a Python library that simplifies common matplotlib plotting tasks with an intuitive API. Create complex
-plots
-with minimal boilerplate code.
+`plotez` is a Python library that simplifies common matplotlib plotting tasks with an intuitive API.
+Create complex plots with minimal boilerplate code.
 
 ## Project Status
 
@@ -57,11 +56,9 @@ with minimal boilerplate code.
 
 - **Simple API**: Create complex plots with just a few lines of code
 - **Error Bar Plotting**: Comprehensive error bar support with enhanced styling options
-- **Error Band Plotting**: Shaded error band support via `plot_errorband`, `plot_errorband_relative`, and
-  `ErrorBandConfig`
+- **Error Band Plotting**: Shaded error band support via `plot_errorband`, `plot_errorband_relative`, and `ErrorBandConfig`
 - **Histogram & Density Plotting**: `plot_hist` and `plot_density` with `HistogramConfig` / `hgc`
-- **Bar & Horizontal Bar Plotting**: `plot_bar` and `plot_barh` with `BarPlotConfig`, including per-bar styling via
-  list-valued parameters
+- **Bar & Horizontal Bar Plotting**: `plot_bar` and `plot_barh` with `BarPlotConfig`, including per-bar styling via list-valued parameters
 - **Dual-Axis Support**: Easy creation of dual y-axis or dual x-axis plots
 - **Multi-Panel Layouts**: Flexible subplot arrangements with automatic labeling
 - **File Integration**: Direct plotting from CSV files
@@ -113,7 +110,8 @@ plot_xy(x, y, data_label="X vs Y")
 
 ![README_E1_simple](https://raw.githubusercontent.com/syedalimohsinbukhari/plotez/refs/heads/master/examples/ex_images/README_E1_simple.png)
 
-That's it. Three lines for a labeled plot.
+That's it.
+Three lines for a labeled plot.
 
 ## Examples
 
@@ -146,7 +144,8 @@ plot_errorbar(
 
 ![README_E2_scientific_errorbars](https://raw.githubusercontent.com/syedalimohsinbukhari/plotez/refs/heads/master/examples/ex_images/README_E2_scientific_errorbars.png)
 
-Professional error bars in a few lines of config. `ecolor` sets the error bar colour independently from the line colour.
+Professional error bars in a few lines of config.
+`ecolor` sets the error bar colour independently from the line colour.
 
 ---
 
@@ -176,7 +175,8 @@ plot_xyy(
 
 ![README_E3_dual_y_axis](https://raw.githubusercontent.com/syedalimohsinbukhari/plotez/refs/heads/master/examples/ex_images/README_E3_dual_y_axis.png)
 
-Dual axes done right. No `ax.twinx()` gymnastics.
+Dual axes done right.
+No `ax.twinx()` gymnastics.
 
 ---
 
@@ -255,8 +255,7 @@ plot_errorband(
 
 ![README_E5-1_error_band](https://raw.githubusercontent.com/syedalimohsinbukhari/plotez/refs/heads/master/examples/ex_images/README_E5-1_error_band.png)
 
-The same result using the `ebc` / `lpc` shorthand aliases — familiar matplotlib parameter names, no class imports
-needed:
+The same result using the `ebc` / `lpc` shorthand aliases — familiar matplotlib parameter names, no class imports needed:
 
 <!-- [[[cog show("README_E5-2_error_band") ]]] -->
 ```python
@@ -322,8 +321,8 @@ plot_xyy(x, y1, y2, plot_config=config)
 
 ![README_E6_full_customization](https://raw.githubusercontent.com/syedalimohsinbukhari/plotez/refs/heads/master/examples/ex_images/README_E6_full_customization.png)
 
-Config classes for when defaults aren't enough. Use `_extra` to pass any matplotlib parameter not covered by the
-dataclass fields.
+Config classes for when defaults aren't enough.
+Use `_extra` to pass any matplotlib parameter not covered by the dataclass fields.
 
 ---
 
@@ -362,8 +361,7 @@ Swap `plot_hist` for `plot_density` to get the probability density on the y-axis
 
 ### Bar Plots
 
-`plot_bar` and `plot_barh` share a `BarPlotConfig`; pass a `list` for `color`, `edgecolor`, `linewidth`, `alpha`,
-`width`, or `hatch` to style each bar individually.
+`plot_bar` and `plot_barh` share a `BarPlotConfig`; pass a `list` for `color`, `edgecolor`, `linewidth`, `alpha`, `width`, or `hatch` to style each bar individually.
 
 <!-- [[[cog show("README_E9_bar_plot") ]]] -->
 ```python
@@ -388,15 +386,12 @@ plot_bar(
 
 ![README_E9_bar_plot](https://raw.githubusercontent.com/syedalimohsinbukhari/plotez/refs/heads/master/examples/ex_images/README_E9_bar_plot.png)
 
-Swap `plot_bar` for `plot_barh` to flip to horizontal bars — `x_data` stays the categories, `y_data` stays the bar
-lengths.
+Swap `plot_bar` for `plot_barh` to flip to horizontal bars — `x_data` stays the categories, `y_data` stays the bar lengths.
 
 ### Opt-In Styling
 
-plotez never changes your project's global matplotlib style just because you imported it. Call
-`plotez.enable_style()` to apply its publication-ready convention (serif fonts, grid, tick geometry) at
-runtime, and `plotez.disable_style()` to revert to matplotlib's own defaults — or set
-`PLOTEZ_AUTO_STYLE=1` in the environment before `import plotez` to apply it automatically.
+plotez never changes your project's global matplotlib style just because you imported it.
+Call `plotez.enable_style()` to apply its publication-ready convention (serif fonts, grid, tick geometry) at runtime, and `plotez.disable_style()` to revert to matplotlib's own defaults — or set `PLOTEZ_AUTO_STYLE=1` in the environment before `import plotez` to apply it automatically.
 
 <!-- [[[cog show("README_E8_style_comparison") ]]] -->
 ```python
@@ -462,8 +457,7 @@ plt.tight_layout()
 
 ![README_E8_style_comparison](https://raw.githubusercontent.com/syedalimohsinbukhari/plotez/refs/heads/master/examples/ex_images/README_E8_style_comparison.png)
 
-Set `PLOTEZ_AUTO_STYLE=1` before `import plotez` to skip the explicit `enable_style()` call and apply the
-convention globally for the process.
+Set `PLOTEZ_AUTO_STYLE=1` before `import plotez` to skip the explicit `enable_style()` call and apply the convention globally for the process.
 
 ## Development
 
@@ -487,8 +481,9 @@ mypy src/plotez
 
 ### Updating the README Examples
 
-The Python code in this README is copied from the scripts in `examples/ex_images`. Edit the script, not the README, then
-run the command below. It also wraps the code to 80 characters.
+The Python code in this README is copied from the scripts in `examples/ex_images`.
+Edit the script, not the README, then run the command below.
+It also wraps the code to 80 characters.
 
 ```bash
 uvx --from cogapp --with black==26.12.0 cog -r README.md
@@ -503,7 +498,8 @@ make html
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome!
+Please feel free to submit a Pull Request.
 
 ## License
 

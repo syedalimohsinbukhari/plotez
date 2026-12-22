@@ -65,8 +65,9 @@ Pass ``is_scatter=True`` to switch from a line to a scatter plot: same function,
 Dual Axes
 ---------
 
-``plot_xyy`` draws two y-datasets against the same x-data, each with its own y-axis. ``plot_xxy`` does the same for two
-x-datasets sharing the y-data. Both return ``(primary_axis, secondary_axis)`` and combine the two series in one legend.
+``plot_xyy`` draws two y-datasets against the same x-data, each with its own y-axis.
+``plot_xxy`` does the same for two x-datasets sharing the y-data.
+Both return ``(primary_axis, secondary_axis)`` and combine the two series in one legend.
 
 .. literalinclude:: ../examples/ex_images/README_E3_dual_y_axis.py
    :language: python
@@ -74,8 +75,7 @@ x-datasets sharing the y-data. Both return ``(primary_axis, secondary_axis)`` an
 
 .. image:: ../examples/ex_images/README_E3_dual_y_axis.png
 
-To style the two series separately, give ``plot_config`` a list with one value per series, for example
-``lpc(c=["crimson", "gold"], ls=["--", "-."])``.
+To style the two series separately, give ``plot_config`` a list with one value per series, for example ``lpc(c=["crimson", "gold"], ls=["--", "-."])``.
 
 ----
 

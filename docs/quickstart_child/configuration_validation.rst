@@ -13,12 +13,10 @@ Complete class signatures, fields, and shorthand tables are available in :doc:`.
 Config Classes
 --------------
 
-``LinePlotConfig`` and its siblings ``ErrorPlotConfig``, ``ErrorBandConfig``, ``ScatterPlotConfig``,
-``HistogramConfig``, and ``BarPlotConfig`` provide IDE autocomplete and can be reused across plots.
+``LinePlotConfig`` and its siblings ``ErrorPlotConfig``, ``ErrorBandConfig``, ``ScatterPlotConfig``, ``HistogramConfig``, and ``BarPlotConfig`` provide IDE autocomplete and can be reused across plots.
 Any matplotlib parameter not covered by a named field can be forwarded through the ``_extra`` dictionary.
 
-Every ``*_config`` / ``plot_config`` keyword also accepts a plain ``dict`` in place of the config object —
-useful for one-off styling without an import:
+Every ``*_config`` / ``plot_config`` keyword also accepts a plain ``dict`` in place of the config object — useful for one-off styling without an import:
 
 .. code-block:: python
 
@@ -26,14 +24,10 @@ useful for one-off styling without an import:
 
    plot_xy(x, y, plot_config={"color": "steelblue", "linewidth": 2, "linestyle": "--"})
 
-In every case the dict is run through the matching config class's ``populate()``, so shorthand aliases (see
-:ref:`shorthand-key-reference`) resolve normally and anything that is not a known field is forwarded to matplotlib.
-For ``plot_config`` on ``plot_xy`` and its dual-axis/grid relatives the class is ``ScatterPlotConfig`` when
-``is_scatter=True`` and ``LinePlotConfig`` otherwise, so ``{"c": "steelblue", "lw": 2}`` and ``lpc(c="steelblue", lw=2)``
-draw the same line.
+In every case the dict is run through the matching config class's ``populate()``, so shorthand aliases (see :ref:`shorthand-key-reference`) resolve normally and anything that is not a known field is forwarded to matplotlib.
+For ``plot_config`` on ``plot_xy`` and its dual-axis/grid relatives the class is ``ScatterPlotConfig`` when ``is_scatter=True`` and ``LinePlotConfig`` otherwise, so ``{"c": "steelblue", "lw": 2}`` and ``lpc(c="steelblue", lw=2)`` draw the same line.
 
-Passing something that is neither the expected config class, a ``dict`` nor ``None`` (a ``LinePlotConfig`` as
-``bar_config``, say) raises a ``ConfigurationError`` that names the argument, instead of being ignored.
+Passing something that is neither the expected config class, a ``dict`` nor ``None`` (a ``LinePlotConfig`` as ``bar_config``, say) raises a ``ConfigurationError`` that names the argument, instead of being ignored.
 
 .. literalinclude:: ../../examples/rtd_images/RTD_E5-2_errorbar_customized.py
    :language: python
@@ -46,8 +40,7 @@ Passing something that is neither the expected config class, a ``dict`` nor ``No
 Shorthand Helpers
 -----------------
 
-``lpc``, ``epc``, ``ebc``, ``spc``, ``hgc``, and ``bpc`` are factory functions that accept familiar matplotlib aliases
-such as ``c``, ``lw``, ``ls``, ``ms``, ``mec``, and ``mfc`` and return the corresponding config object.
+``lpc``, ``epc``, ``ebc``, ``spc``, ``hgc``, and ``bpc`` are factory functions that accept familiar matplotlib aliases such as ``c``, ``lw``, ``ls``, ``ms``, ``mec``, and ``mfc`` and return the corresponding config object.
 
 .. code-block:: python
 
@@ -60,9 +53,8 @@ such as ``c``, ``lw``, ``ls``, ``ms``, ``mec``, and ``mfc`` and return the corre
    hist = hgc(bins=40, c='steelblue', ec='white', alpha=0.8)
    bars = bpc(fc='steelblue', ec='black', lw=1.5, alpha=0.8)
 
-The wrappers, the ``populate()`` methods, and plain ``dict`` configs all resolve aliases the same way. Giving a
-parameter together with its alias (``c`` and ``color``, say) raises a ``TypeError``, as it does in matplotlib, instead
-of silently picking one.
+The wrappers, the ``populate()`` methods, and plain ``dict`` configs all resolve aliases the same way.
+Giving a parameter together with its alias (``c`` and ``color``, say) raises a ``TypeError``, as it does in matplotlib, instead of silently picking one.
 
 See the :ref:`shorthand-key-reference` for every supported alias.
 
@@ -116,8 +108,7 @@ Shape and Length Validation
 ---------------------------
 
 Public plotting functions validate inputs before calling matplotlib.
-Data arrays that represent a single series must be one-dimensional, arrays that align must have equal lengths, and
-asymmetric error arrays must have shape ``(2, N)``.
+Data arrays that represent a single series must be one-dimensional, arrays that align must have equal lengths, and asymmetric error arrays must have shape ``(2, N)``.
 
 ``ShapeError`` reports invalid dimensionality or error-array shape.
 ``DataLengthError`` separately reports arrays that do not align:
@@ -132,18 +123,18 @@ asymmetric error arrays must have shape ``(2, N)``.
    except DataLengthError as error:
        print(f"Data does not align: {error}")
 
-Grid functions also validate that the provided data fits the requested grid, and file plotting validates row and column
-counts before plotting.
+Grid functions also validate that the provided data fits the requested grid, and file plotting validates row and column counts before plotting.
 
 ----
 
 Labels on an Existing Axis
 --------------------------
 
-PlotEZ fills in what is missing, but never replaces what is there. When you draw on your own ``axis``:
+PlotEZ fills in what is missing, but never replaces what is there.
+When you draw on your own ``axis``:
 
-* a label or title you leave out (or pass as ``None``) keeps the text already on the axis, including its font size and
-  position. An axis label that is still empty gets the default; an empty title stays empty.
+* a label or title you leave out (or pass as ``None``) keeps the text already on the axis, including its font size and position.
+  An axis label that is still empty gets the default; an empty title stays empty.
 * a string always wins, and ``""`` blanks the label or title.
 
 .. code-block:: python
@@ -155,19 +146,19 @@ PlotEZ fills in what is missing, but never replaces what is there. When you draw
    plot_xy(x, y, x_label="Time (s)", y_label="Signal", plot_title="Run 12", axis=ax)
    plot_errorband(x, y, y_lower=y - 0.1, y_upper=y + 0.1, axis=ax)  # keeps all three
 
-An empty label cannot be told apart from one blanked on purpose, so pass ``""`` again on each call that should leave it
-blank. ``n_plotter`` and ``two_subplots`` create their own figure, so there is nothing to keep.
+An empty label cannot be told apart from one blanked on purpose, so pass ``""`` again on each call that should leave it blank.
+``n_plotter`` and ``two_subplots`` create their own figure, so there is nothing to keep.
 
 ----
 
 Label Collections
 -----------------
 
-Label parameters such as ``data_labels``, ``x_labels``, ``y_labels``, ``subplot_titles``, and ``axis_labels`` accept
-either a ``list[str]`` or ``tuple[str, ...]``. Both forms behave the same, and your collection is never modified.
+Label parameters such as ``data_labels``, ``x_labels``, ``y_labels``, ``subplot_titles``, and ``axis_labels`` accept either a ``list[str]`` or ``tuple[str, ...]``.
+Both forms behave the same, and your collection is never modified.
 
-``axis_labels`` on ``plot_with_dual_axes`` also accepts ``None`` for individual entries, for example
-``axis_labels=("Time (s)", None, None)``. Those labels follow the rule in the section above.
+``axis_labels`` on ``plot_with_dual_axes`` also accepts ``None`` for individual entries, for example ``axis_labels=("Time (s)", None, None)``.
+Those labels follow the rule in the section above.
 
 .. code-block:: python
 
