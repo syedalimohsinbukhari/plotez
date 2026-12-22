@@ -8,7 +8,8 @@ from plotez import SAVE_DPI, LinePlotConfig, plot_xyy
 x = np.linspace(0, 10, 50)
 y1, y2 = np.sin(x), np.cos(x)
 
-# The `LinePlotConfig` class can also handle non-defined keywords using the `_extra` parameter
+# The `LinePlotConfig` class can also handle non-defined keywords using the
+# `_extra` parameter
 config = LinePlotConfig(
     linestyle=["--", "-."],
     color=["crimson", "gold"],

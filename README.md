@@ -1,6 +1,10 @@
 <!-- [[[cog
-import cog
 from pathlib import Path
+
+import black
+import cog
+
+WIDTH = 80  # what fits in the code boxes on GitHub and PyPI without scrolling
 
 
 def show(name):
@@ -10,7 +14,10 @@ def show(name):
     if "plt." not in code:
         code = code.replace("import matplotlib.pyplot as plt\n", "").replace("from matplotlib import pyplot as plt\n", "")
     assert "SAVE_DPI" not in code, f"{name}: import SAVE_DPI before another name"
-    cog.outl("```python\n" + code.strip() + "\n```")
+    code = black.format_str(code.strip(), mode=black.Mode(line_length=WIDTH))
+    too_long = [line for line in code.splitlines() if len(line) > WIDTH]
+    assert not too_long, f"{name}: shorten these lines to {WIDTH} characters: {too_long}"
+    cog.outl("```python\n" + code + "```")
 ]]] -->
 <!-- [[[end]]] -->
 
@@ -124,8 +131,16 @@ x = np.linspace(0, 10, 20)
 y = np.sin(x)
 y_err = 0.2 * rng.random(size=y.shape)
 
-ep = ErrorPlotConfig(color="darkblue", marker="o", capsize=5, ecolor="red", markerfacecolor="lime")
-plot_errorbar(x, y, y_err=y_err, data_label="X vs Y\n(with errors)", errorbar_config=ep)
+ep = ErrorPlotConfig(
+    color="darkblue",
+    marker="o",
+    capsize=5,
+    ecolor="red",
+    markerfacecolor="lime",
+)
+plot_errorbar(
+    x, y, y_err=y_err, data_label="X vs Y\n(with errors)", errorbar_config=ep
+)
 ```
 <!-- [[[end]]] -->
 
@@ -148,7 +163,13 @@ y1 = np.sin(x)
 y2 = np.exp(-x / 10)
 
 plot_xyy(
-    x, y1, y2, x_label="Time (s)", y1_label="Signal (V)", y2_label="Decay", data_labels=("Oscillation", "Envelope")
+    x,
+    y1,
+    y2,
+    x_label="Time (s)",
+    y1_label="Signal (V)",
+    y2_label="Decay",
+    data_labels=("Oscillation", "Envelope"),
 )
 ```
 <!-- [[[end]]] -->
@@ -168,9 +189,20 @@ import numpy as np
 from plotez import n_plotter
 
 x_data = [np.linspace(0, 10, 100) for _ in range(4)]
-y_data = [np.sin(x_data[0]), np.cos(x_data[1]), np.tan(x_data[2] / 5), x_data[3] ** 2 / 100]
+y_data = [
+    np.sin(x_data[0]),
+    np.cos(x_data[1]),
+    np.tan(x_data[2] / 5),
+    x_data[3] ** 2 / 100,
+]
 
-n_plotter(x_data, y_data, n_rows=2, n_cols=2, data_labels=["X1 vs Y1", "X2 vs Y2", "X3 vs Y3", "X4 vs Y4"])
+n_plotter(
+    x_data,
+    y_data,
+    n_rows=2,
+    n_cols=2,
+    data_labels=["X1 vs Y1", "X2 vs Y2", "X3 vs Y3", "X4 vs Y4"],
+)
 ```
 <!-- [[[end]]] -->
 
@@ -199,10 +231,25 @@ y_upper = y + 0.2
 band_config = ErrorBandConfig(color="darkblue", alpha=0.25)
 
 # Use LinePlotConfig to customize the central line
-plot_config = LinePlotConfig(color="gold", linewidth=2, linestyle="--", marker="o", markersize=5, markeredgecolor="k")
+plot_config = LinePlotConfig(
+    color="gold",
+    linewidth=2,
+    linestyle="--",
+    marker="o",
+    markersize=5,
+    markeredgecolor="k",
+)
 
 # Pass the configurations to the `plot_errorband` function
-plot_errorband(x, y, y_lower, y_upper, data_label="Measurement", band_config=band_config, line_config=plot_config)
+plot_errorband(
+    x,
+    y,
+    y_lower,
+    y_upper,
+    data_label="Measurement",
+    band_config=band_config,
+    line_config=plot_config,
+)
 ```
 <!-- [[[end]]] -->
 
@@ -222,14 +269,24 @@ y = np.sin(x)
 y_lower = y - 0.2
 y_upper = y + 0.2
 
-# `ebc` as a proxy to `ErrorBandConfig`: it uses conventional matplotlib parameter names
+# `ebc` as a proxy to `ErrorBandConfig`: it uses conventional matplotlib
+# parameter names
 band_config = ebc(c="darkblue", alpha=0.25)
 
-# `lpc` as a proxy to `LinePlotConfig`: it uses conventional matplotlib parameter names
+# `lpc` as a proxy to `LinePlotConfig`: it uses conventional matplotlib
+# parameter names
 plot_config = lpc(c="gold", lw=2, ls="--", marker="o", ms=5, mec="k")
 
 # Pass the configurations to the `plot_errorband` function
-plot_errorband(x, y, y_lower, y_upper, data_label="Measurement", band_config=band_config, line_config=plot_config)
+plot_errorband(
+    x,
+    y,
+    y_lower,
+    y_upper,
+    data_label="Measurement",
+    band_config=band_config,
+    line_config=plot_config,
+)
 ```
 <!-- [[[end]]] -->
 
@@ -248,7 +305,8 @@ from plotez import LinePlotConfig, plot_xyy
 x = np.linspace(0, 10, 50)
 y1, y2 = np.sin(x), np.cos(x)
 
-# The `LinePlotConfig` class can also handle non-defined keywords using the `_extra` parameter
+# The `LinePlotConfig` class can also handle non-defined keywords using the
+# `_extra` parameter
 config = LinePlotConfig(
     linestyle=["--", "-."],
     color=["crimson", "gold"],
@@ -317,7 +375,14 @@ categories = ["A", "B", "C", "D", "E"]
 values = np.array([23, 45, 12, 39, 28])
 
 b_cfg = BarPlotConfig(color="steelblue", edgecolor="black", alpha=0.85)
-plot_bar(categories, values, x_label="Category", y_label="Value", plot_title="Bar Plot", bar_config=b_cfg)
+plot_bar(
+    categories,
+    values,
+    x_label="Category",
+    y_label="Value",
+    plot_title="Bar Plot",
+    bar_config=b_cfg,
+)
 ```
 <!-- [[[end]]] -->
 
@@ -348,20 +413,43 @@ y_err = 0.2 * rng.random(size=y.shape)
 
 fig = plt.figure(figsize=(15, 4.5))
 
-# plotez does not auto-apply its style on import by default. Set PLOTEZ_AUTO_STYLE=1 (or "true"/"yes") before
-# `import plotez` to opt in globally instead of calling enable_style() at runtime, as shown below.
-# Each axes below is created right after its style call -- matplotlib snapshots rcParams like `axes.grid`/`font.family`
-# onto an Axes at creation time, so creating every panel upfront would make them all look identical regardless.
+# plotez does not auto-apply its style on import by default. Set
+# PLOTEZ_AUTO_STYLE=1 (or "true"/"yes") before `import plotez` to opt in
+# globally instead of calling enable_style() at runtime, as shown below.
+# Each axes below is created right after its style call -- matplotlib snapshots
+# rcParams like `axes.grid`/`font.family` onto an Axes at creation time, so
+# creating every panel upfront would make them all look identical regardless.
 ax1 = fig.add_subplot(1, 3, 1)
-plot_errorbar(x, y, y_err=y_err, plot_title="Default (no plotez style)", data_label="sin(x)", axis=ax1)
+plot_errorbar(
+    x,
+    y,
+    y_err=y_err,
+    plot_title="Default (no plotez style)",
+    data_label="sin(x)",
+    axis=ax1,
+)
 
 plotez.enable_style()
 ax2 = fig.add_subplot(1, 3, 2)
-plot_errorbar(x, y, y_err=y_err, plot_title="After enable_style()", data_label="sin(x)", axis=ax2)
+plot_errorbar(
+    x,
+    y,
+    y_err=y_err,
+    plot_title="After enable_style()",
+    data_label="sin(x)",
+    axis=ax2,
+)
 
 plotez.disable_style()
 ax3 = fig.add_subplot(1, 3, 3)
-plot_errorbar(x, y, y_err=y_err, plot_title="After disable_style()", data_label="sin(x)", axis=ax3)
+plot_errorbar(
+    x,
+    y,
+    y_err=y_err,
+    plot_title="After disable_style()",
+    data_label="sin(x)",
+    axis=ax3,
+)
 
 for ax in (ax1, ax2, ax3):
     ax.legend(loc="best")
@@ -398,10 +486,10 @@ mypy src/plotez
 ### Updating the README Examples
 
 The Python code in this README is copied from the scripts in `examples/ex_images`. Edit the script, not the README, then
-run:
+run the command below. It also wraps the code to 80 characters.
 
 ```bash
-uvx --from cogapp cog -r README.md
+uvx --from cogapp --with black==26.12.0 cog -r README.md
 ```
 
 ### Building Documentation
