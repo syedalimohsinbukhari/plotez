@@ -149,12 +149,16 @@ the same aliases (``populate()`` resolves them for the dict form):
 +--------+---------------------+
 | Alias  | Full parameter name |
 +========+=====================+
+| ``c``  | ``color``           |
++--------+---------------------+
+| ``fc`` | ``color``           |
++--------+---------------------+
 | ``ec`` | ``edgecolor``       |
 +--------+---------------------+
 | ``lw`` | ``linewidth``       |
 +--------+---------------------+
-| ``fc`` | ``color``           |
-+--------+---------------------+
+
+``c`` and ``fc`` mean the same thing here, so giving both raises a ``TypeError``.
 
 ``color``, ``alpha``, ``width``, ``align``, ``capsize``, ``ecolor``, and ``hatch`` pass through under their own
 names. ``color``, ``edgecolor``, ``linewidth``, ``alpha``, ``width``, and ``hatch`` also accept a ``list`` to style

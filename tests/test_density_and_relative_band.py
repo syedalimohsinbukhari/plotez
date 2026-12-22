@@ -164,6 +164,18 @@ class TestPlotDensity:
         ax = plot_density(data, hist_config=hc)
         assert ax.get_ylabel() == "Density"
 
+    @pytest.mark.parametrize("density", [None, False])
+    def test_histogram_config_object_is_not_modified(self, data, density):
+        """The caller's HistogramConfig keeps its own density, and the other settings reach the plot."""
+        from plotez import HistogramConfig
+
+        hc = HistogramConfig(bins=15, density=density, _extra={"rwidth": 0.5})
+        ax = plot_density(data, hist_config=hc)
+        assert hc.density is density
+        assert len(ax.patches) == 15
+        width = sum(patch.get_width() for patch in ax.patches) / 0.5
+        assert sum(patch.get_height() for patch in ax.patches) * width / 15 == pytest.approx(1)
+
     def test_no_config_defaults(self, data):
         """Calling with no config still produces a density plot."""
         ax = plot_density(data)

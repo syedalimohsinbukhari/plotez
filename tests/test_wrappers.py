@@ -328,6 +328,29 @@ class TestBarPlotConfiguration:
         assert bpc is bar_plot_configuration
 
 
+class TestBarColorShorthand:
+    """Test ``c``, which means the same as ``fc`` for bars."""
+
+    def test_c_is_the_bar_color(self):
+        """Test that the wrapper and a dict both resolve ``c`` to ``color``."""
+        assert bpc(c="red").get_dict() == {"color": "red"}
+        assert BarPlotConfig.populate({"c": ["r", "g"]}).get_dict() == {"color": ["r", "g"]}
+
+    @pytest.mark.parametrize("plot", [plot_bar, plot_barh])
+    @pytest.mark.parametrize("config", [bpc(c="red"), {"c": "red"}], ids=["bpc", "dict"])
+    def test_c_colors_the_bars(self, plot, config):
+        """Test that ``c`` reaches the drawn bars."""
+        ax = plot([1, 2], [3, 4], bar_config=config)
+        assert [patch.get_facecolor() for patch in ax.patches] == [(1.0, 0.0, 0.0, 1.0)] * 2
+
+    def test_c_with_fc_raises(self):
+        """Test that ``c`` and ``fc`` cannot be given together."""
+        with pytest.raises(TypeError, match="aliases of one another"):
+            bpc(c="red", fc="blue")
+        with pytest.raises(TypeError, match="aliases of one another"):
+            BarPlotConfig.populate({"c": "red", "fc": "blue"})
+
+
 class TestBarPlotConfigurationIntegration:
     """Test that bpc output is accepted by the bar plotting functions."""
 
@@ -527,8 +550,8 @@ class TestWrapperPopulateConsistency:
     def test_all_parameters_together_match_populate(self, wrapper, config_cls, mapping):
         """Test that giving every parameter at once builds the same config as ``populate``."""
         names = _named_parameters(wrapper)
-        # a parameter and its shorthand are mutually exclusive, so keep only the shorthand
-        names = [name for name in names if not any(f == name and a in names and a != f for a, f in mapping.items())]
+        # names of the same parameter are mutually exclusive, so keep only one of them
+        names = list({mapping.get(name, name): name for name in names}.values())
         params = {name: i for i, name in enumerate(names, start=1)}
         from_wrapper = wrapper(**params, extra_kwarg="x")
         assert from_wrapper.get_dict() == config_cls.populate({**params, "extra_kwarg": "x"}).get_dict()

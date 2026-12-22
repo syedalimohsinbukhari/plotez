@@ -23,6 +23,7 @@ __all__ = [
     "plot_barh",
 ]
 
+from dataclasses import replace
 from typing import Any
 from warnings import warn
 
@@ -1210,7 +1211,7 @@ def plot_density(
             )
         hist_config = {**hist_config, "density": True}
     elif isinstance(hist_config, HistogramConfig):
-        hist_config.density = True
+        hist_config = replace(hist_config, density=True)  # a copy, so the caller's config is left alone
     elif hist_config is None:
         hist_config = HistogramConfig(density=True)
     else:

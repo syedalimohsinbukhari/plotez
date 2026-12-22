@@ -406,6 +406,7 @@ def bar_plot_configuration(
     capsize: float | None = None,
     ecolor: str | None = None,
     hatch: HatchStyle | list[HatchStyle] | None = None,
+    c: str | list[str] | None = None,
     **kwargs,
 ):
     """
@@ -432,6 +433,8 @@ def bar_plot_configuration(
         Color of the error bars.
     hatch :
         Hatching pattern (e.g., '/', '|', '-', '+', 'x'). A list styles each bar individually.
+    c :
+        Same as ``fc`` (plotez shorthand; matplotlib's ``bar`` has no ``c``). Give one or the other.
     **kwargs :
         Additional keyword arguments passed to the underlying bar function.
 
@@ -443,9 +446,10 @@ def bar_plot_configuration(
     Raises
     ------
     TypeError
-        If a parameter and its full matplotlib name are both given (e.g. ``fc`` and ``color``).
+        If two names of the same parameter are both given (e.g. ``fc`` and ``color``, or ``c`` and ``fc``).
     """
     params = {
+        "c": c,
         "fc": fc,
         "ec": ec,
         "lw": lw,
