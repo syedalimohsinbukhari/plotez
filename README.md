@@ -27,7 +27,7 @@ with minimal boilerplate code.
 | Test coverage  | 85%+                                                                                    |
 | Type hints     | PEP 561 compliant (`py.typed`)                                                          |
 | Documentation  | [Read the Docs](https://plotez.readthedocs.io)                                          |
-| Changelog      | [CHANGELOG](https://github.com/syedalimohsinbukhari/plotez/blob/main/docs/CHANGELOG.md) |
+| Changelog      | [CHANGELOG](https://github.com/syedalimohsinbukhari/plotez/blob/master/docs/CHANGELOG.md) |
 | License        | MIT                                                                                     |
 
 ## Features
@@ -37,12 +37,14 @@ with minimal boilerplate code.
 - **Error Band Plotting**: Shaded error band support via `plot_errorband`, `plot_errorband_relative`, and
   `ErrorBandConfig`
 - **Histogram & Density Plotting**: `plot_hist` and `plot_density` with `HistogramConfig` / `hgc`
-- **Bar & Horizontal Bar Plotting**: `plot_bar` and `plot_barh` with `BarPlotConfig`, including per-bar styling via
-  list-valued parameters
+- **Bar & Horizontal Bar Plotting**: `plot_bar` and `plot_barh` with `BarPlotConfig` / `bpc`, including per-bar
+  styling via list-valued parameters
 - **Dual-Axis Support**: Easy creation of dual y-axis or dual x-axis plots
 - **Multi-Panel Layouts**: Flexible subplot arrangements with automatic labeling
 - **File Integration**: Direct plotting from CSV files
-- **Extensive Customization**: Full control over plot appearance via parameter classes
+- **Plays Well With Your Axes**: Draw on an existing `axis` and the labels and title already there are kept
+- **Extensive Customization**: Full control over plot appearance via parameter classes, or a plain `dict` with
+  matplotlib-style shorthand keys
 - **Opt-In Styling**: Publication-ready style convention is off by default (importing plotez never
   mutates your project's matplotlib rcParams); opt in via `plotez.enable_style()` at runtime or the
   `PLOTEZ_AUTO_STYLE` environment variable at import time

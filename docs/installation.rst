@@ -98,9 +98,21 @@ This installs the following additional tools:
 | pyqt6               | Qt backend for interactive plt.show()    |
 +---------------------+------------------------------------------+
 
+Regenerating the Example Images
+-------------------------------
+
+The images in this documentation come from the scripts in ``examples/``. From the repository root, regenerate all of
+them with:
+
+.. code-block:: bash
+
+   python run_examples.py
+
+Up to four scripts run at the same time. Use ``--jobs N`` to change that (``--jobs 1`` runs them one by one), and
+``--help`` for the other options.
+
 Verifying Installation
 ----------------------
-
 
 .. code-block:: python
 

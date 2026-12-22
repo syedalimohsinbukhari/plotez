@@ -164,8 +164,10 @@ Label Collections
 -----------------
 
 Label parameters such as ``data_labels``, ``x_labels``, ``y_labels``, ``subplot_titles``, and ``axis_labels`` accept
-either a ``list[str]`` or ``tuple[str, ...]``. Both forms behave the same, and PlotEZ copies the provided collection
-before any internal normalization. Defaults remain ``None`` to avoid mutable default arguments.
+either a ``list[str]`` or ``tuple[str, ...]``. Both forms behave the same, and your collection is never modified.
+
+``axis_labels`` on ``plot_with_dual_axes`` also accepts ``None`` for individual entries, for example
+``axis_labels=("Time (s)", None, None)``. Those labels follow the rule in the section above.
 
 .. code-block:: python
 

@@ -27,6 +27,7 @@ Two Subplots
 
 ``two_subplots`` wraps ``n_plotter`` for the common two-panel case.
 Use ``orientation='h'`` for side-by-side or ``'v'`` for stacked; ``subplot_titles`` labels each panel individually.
+``plot_title`` sets a title for the whole figure; there is none by default.
 The return shape is ``(1, 2)`` for horizontal layouts and ``(2, 1)`` for vertical layouts.
 
 .. literalinclude:: ../../examples/rtd_images/RTD_E8_two_subplots.py

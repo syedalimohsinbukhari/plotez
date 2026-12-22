@@ -16,7 +16,7 @@ Basic Error Bars
 ``y_err`` (and ``x_err``) can be a scalar (same error everywhere) or an array (per-point errors).
 A 1D error array must match the corresponding data length; asymmetric errors must have shape ``(2, N)``.
 Invalid shapes raise ``ShapeError`` and incompatible lengths raise ``DataLengthError`` before matplotlib is called.
-Caps are shown by default and controlled via ``capsize``.
+Caps are off by default, as in matplotlib; turn them on with ``capsize``, for example ``errorbar_config=epc(capsize=5)``.
 
 .. literalinclude:: ../../examples/rtd_images/RTD_E4_errorbar.py
    :language: python
@@ -75,7 +75,7 @@ Relative Error Bands
 
 ``plot_errorband_relative`` is a convenience wrapper around ``plot_errorband`` where ``y_lower`` and ``y_upper`` are
 offsets from ``y_data`` rather than absolute bounds.
-You can pass a single uncertainty value and let plotEZ compute the band edges.
+You can pass a single uncertainty value and let PlotEZ compute the band edges.
 Array-valued offsets must be 1D and match the length of ``y_data``.
 
 .. literalinclude:: ../../examples/rtd_images/RTD_E15_errorband_relative.py

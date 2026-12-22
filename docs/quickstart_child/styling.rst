@@ -16,15 +16,31 @@ Opting In at Runtime
 
 Call ``plotez.enable_style()`` to apply plotez's publication-ready convention (serif fonts, grid,
 tick geometry) to every axes created afterward, and ``plotez.disable_style()`` to restore matplotlib's
-own defaults. Pass ``grid=False`` to ``enable_style()`` to keep every other styling choice but leave
+own defaults (this also resets any ``rcParams`` you changed yourself). Pass ``grid=False`` to ``enable_style()`` to keep every other styling choice but leave
 grids off. Because matplotlib snapshots settings like ``axes.grid`` and ``font.family`` onto an axes at
 creation time, each panel below is created right after its corresponding style call.
 
 .. literalinclude:: ../../examples/rtd_images/RTD_E16_style_comparison.py
    :language: python
-   :lines: 3-59
+   :lines: 3-57
 
 .. image:: ../../examples/rtd_images/RTD_E16_style_comparison.png
+
+----
+
+Saving at Publication Resolution
+--------------------------------
+
+``plotez.SAVE_DPI`` (600) is the resolution the style convention uses for saved figures. Use it directly to save at that
+resolution without enabling the style:
+
+.. code-block:: python
+
+   import matplotlib.pyplot as plt
+   from plotez import SAVE_DPI, plot_xy
+
+   plot_xy(x, y)
+   plt.savefig("figure.png", dpi=SAVE_DPI)
 
 ----
 

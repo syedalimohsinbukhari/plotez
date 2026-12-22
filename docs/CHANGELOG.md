@@ -6,6 +6,42 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Starting with v0.3.3, each release lists incompatible API or behavior changes under a dedicated **Breaking Changes** heading.
 
+## [v0.5.0] - Unreleased
+
+### Breaking Changes
+
+- **Existing axis text is kept**: Functions that take `axis` no longer overwrite its labels and title. The label and title parameters now default to `None`: text already on the axis stays, including its font size and position, and an axis label that is still empty gets the default (`"X"`, `"Y"`, `"Counts"`, ...). An explicit string always wins, and `""` blanks the text.
+- **`None` as a label**: Now means "keep the existing label, or use the default". On most functions it used to blank the label.
+- **No default titles**: `"XY Plot"`, `"XYY Plot"`, `"DualAxesPlot"`, `"XY ErrorBand"`, `"XY ErrorBar"`, `"Histogram"`, `"Density Plot"`, `"Bar Plot"`, `"Horizontal Bar Plot"` and `"TwoSubPlots"` are gone. Pass `plot_title` to set one.
+- **`plot_title=""` on the dual-axis functions**: Blanks an existing title on `plot_xy`, `plot_xyy`, `plot_xxy`, `plot_with_dual_axes` and `plot_two_column_file`, where it used to be ignored.
+- **Density `y_label`**: `plot_density` and `plot_hist` with `density=True` now use an explicit `y_label`; it used to be replaced by `"Density"`.
+- **Wrong config types raise**: A config argument that is not the expected config class, a `dict` or `None` now raises a `ConfigurationError` naming the argument. It used to be replaced by the defaults without a message.
+- **Alias conflicts raise**: Giving a parameter together with its alias (`c` and `color`, say) in a wrapper, a `dict` config or `populate()` now raises a `TypeError`, as in matplotlib. One of the two used to win silently.
+
+### Added
+
+- **`bpc` / `bar_plot_configuration`**: Wrapper for `BarPlotConfig`, exported from the top-level `plotez` namespace.
+- **`c` for bars**: `BarPlotConfig.populate()`, `bpc` and `dict` configs accept `c` for `color`, like every other config. For bars it is an alias of `fc`.
+- **`c`, `ec`, `fc` and `lw` on `hgc`**: Plus `fc` for `facecolor` in `HistogramConfig.populate()` and `dict` configs.
+- **`mew` on `epc`**: Already accepted by `ErrorPlotConfig.populate()`.
+- **`None` entries in `axis_labels`**: `plot_with_dual_axes` keeps or fills those labels individually.
+- **Parallel example runner**: `run_examples.py` runs up to 4 examples at the same time; set the number with `--jobs`.
+
+### Changed
+
+- **Shorthand keys in `plot_config` dicts**: `plot_xy`, `plot_xyy`, `plot_xxy`, `plot_with_dual_axes`, `plot_two_column_file` and `two_subplots` now resolve keys such as `c` and `lw` through the matching config class, like every other `*_config` argument.
+- **Wrappers build through `populate()`**: A wrapper call and the equivalent `dict` always give the same config. A full parameter name passed to a wrapper is set on the config field instead of `_extra`, and `ebc(alpha=None)` gives the default `0.25`.
+- **Docs**: New sections on labels on an existing axis, dual axes, saving resolution and regenerating the example images. Example images regenerated.
+
+### Fixed
+
+- **`hgc(c=...)`**: Raised `AttributeError` in `plot_hist`.
+- **`plot_barh` with `width`**: `BarPlotConfig(width=...)` raised `TypeError`; it now sets the bar thickness.
+- **`plot_density` changed the caller's config**: It set `density=True` on the `HistogramConfig` it was given, so reusing that config in `plot_hist` gave a density plot.
+- **`n_plotter` with a `LinePlotConfig` and `is_scatter=True`**: The styling was dropped; it now applies to the scatter points.
+- **Install instructions**: `pip install -e ".[dev]"` installed no development tools; replaced by `--group dev`.
+- **Docs errors**: Corrected the error-bar cap default, the `axis` support and return types of the grid and dual-axis functions, the scatter `s` alias, cut-off example code, and the changelog links.
+
 ## [v0.4.0] - 24-Aug-2026
 
 ### Breaking Changes
