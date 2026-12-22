@@ -9,6 +9,12 @@ PlotEZ requires **Python 3.10 or later** and the following runtime dependencies:
 * `matplotlib <https://matplotlib.org>`_ – core plotting engine
 * `numpy <https://numpy.org>`_ – numerical array support
 
+.. deprecated:: 0.5.0
+
+   Support for Python 3.10, which no longer receives security updates. It still works in all 0.5 releases, with a
+   ``FutureWarning`` on import. plotez 0.6 will require Python 3.11 or later; on Python 3.10, ``pip`` will keep
+   installing the latest 0.5 release.
+
 Installing from PyPI
 --------------------
 

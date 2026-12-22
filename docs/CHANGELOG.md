@@ -28,6 +28,10 @@ Starting with v0.3.3, each release lists incompatible API or behavior changes un
 - **Python 3.13 and 3.14**: Tested in CI.
 - **Parallel example runner**: `run_examples.py` runs up to 4 examples at the same time; set the number with `--jobs`.
 
+### Deprecated
+
+- **Python 3.10**: No longer receives security updates. It is still supported in all 0.5 releases, but importing `plotez` on it now shows a `FutureWarning`. `plotez` 0.6 will require Python 3.11 or later.
+
 ### Changed
 
 - **Shorthand keys in `plot_config` dicts**: `plot_xy`, `plot_xyy`, `plot_xxy`, `plot_with_dual_axes`, `plot_two_column_file` and `two_subplots` now resolve keys such as `c` and `lw` through the matching config class, like every other `*_config` argument.

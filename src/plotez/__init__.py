@@ -5,6 +5,8 @@ A Python library for simplified matplotlib plotting.
 """
 
 import os
+import sys
+import warnings
 
 from ._plotez_constants import SAVE_DPI, disable_style, enable_style, update_style
 from .backend.wrappers import (
@@ -46,6 +48,14 @@ from .plotez import (
     two_subplots,
 )
 from .version import __version__
+
+# FutureWarning rather than DeprecationWarning: it is meant for end users, so Python shows it by default.
+if sys.version_info < (3, 11):
+    warnings.warn(
+        "plotez 0.5 is the last release series to support Python 3.10; plotez 0.6 will require Python 3.11 or later.",
+        FutureWarning,
+        stacklevel=2,
+    )
 
 # Set PLOTEZ_AUTO_STYLE=1 (or "true"/"yes") before importing plotez to apply its
 # rcParams convention on import. Off by default so importing plotez in a larger
