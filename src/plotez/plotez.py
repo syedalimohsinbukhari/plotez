@@ -31,10 +31,12 @@ import numpy as np
 
 from .backend.base_config import PlotEZConfig
 from .backend.utilities import (
+    apply_axis_text,
     dual_axes_data_validation,
     error_band_validation,
     error_offset_validation,
     errorbar_validation,
+    label_or_default,
     plot_or_scatter,
     validate_1d,
     validate_equal_length,
@@ -83,6 +85,16 @@ def _fig_kwargs_handler(axis, fig_kwargs) -> Axes:
         _, axis = plt.subplots(**(fig_kwargs or {}))
 
     return axis
+
+
+def _x_label_or_default(axis: Axes | None, x_label: str | None, default: str = "X") -> str | None:
+    """Resolve `x_label` where the default differs from the one `plot_with_dual_axes` would use."""
+    return label_or_default(x_label, existing=axis.get_xlabel() if isinstance(axis, Axes) else "", default=default)
+
+
+def _y_label_or_default(axis: Axes | None, y_label: str | None, default: str = "Y") -> str | None:
+    """Resolve `y_label` where the default differs from the one `plot_with_dual_axes` would use."""
+    return label_or_default(y_label, existing=axis.get_ylabel() if isinstance(axis, Axes) else "", default=default)
 
 
 def _label_sanitizer(
@@ -137,9 +149,9 @@ def plot_errorband_relative(
     y_data: ArrayLike,
     y_lower: float | ArrayLike | None = None,
     y_upper: float | ArrayLike | None = None,
-    x_label: str = "X",
-    y_label: str = "Y",
-    plot_title: str = "XY ErrorBand",
+    x_label: str | None = None,
+    y_label: str | None = None,
+    plot_title: str | None = None,
     data_label: str = "X vs. Y",
     line: bool = True,
     band_config: ErrorBandConfig | dict[str, Any] | None = None,
@@ -165,10 +177,13 @@ def plot_errorband_relative(
         At least one of `y_lower` or `y_upper` must be provided.
     x_label :
         The label for the x-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"X"` is used.
     y_label :
         The label for the y-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"Y"` is used.
     plot_title :
         The title of the plot.
+        If `None`, no title is added and an existing title on `axis` is kept.
     data_label :
         The label for the data series, used in the legend.
         If `line=True`, the label is attached to the line.
@@ -235,9 +250,9 @@ def plot_errorband(
     y_data: ArrayLike,
     y_lower: float | ArrayLike | None = None,
     y_upper: float | ArrayLike | None = None,
-    x_label: str = "X",
-    y_label: str = "Y",
-    plot_title: str = "XY ErrorBand",
+    x_label: str | None = None,
+    y_label: str | None = None,
+    plot_title: str | None = None,
     data_label: str = "X vs. Y",
     line: bool = True,
     band_config: ErrorBandConfig | dict[str, Any] | None = None,
@@ -263,10 +278,13 @@ def plot_errorband(
         At least one of `y_lower` or `y_upper` must be provided.
     x_label :
         The label for the x-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"X"` is used.
     y_label :
         The label for the y-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"Y"` is used.
     plot_title :
         The title of the plot.
+        If `None`, no title is added and an existing title on `axis` is kept.
     data_label :
         The label for the data series, used in the legend.
         If `line=True`, the label is attached to the line.
@@ -335,9 +353,7 @@ def plot_errorband(
     else:
         axis.fill_between(x=x, y1=y_lower, y2=y_upper, label=data_label, **ebc)
 
-    axis.set_xlabel(x_label)
-    axis.set_ylabel(y_label)
-    axis.set_title(plot_title)
+    apply_axis_text(axis=axis, x_label=x_label, y_label=y_label, title=plot_title)
     axis.legend()
 
     return axis
@@ -348,9 +364,9 @@ def plot_errorbar(
     y_data: ArrayLike,
     x_err: float | ArrayLike | None = None,
     y_err: float | ArrayLike | None = None,
-    x_label: str = "X",
-    y_label: str = "Y",
-    plot_title: str = "XY ErrorBar",
+    x_label: str | None = None,
+    y_label: str | None = None,
+    plot_title: str | None = None,
     data_label: str = "X vs. Y",
     errorbar_config: ErrorPlotConfig | dict[str, Any] | None = None,
     figure_kwargs: dict[str, Any] | None = None,
@@ -376,10 +392,13 @@ def plot_errorbar(
         - 2D array (2, N): asymmetric [lower_errors, upper_errors]
     x_label :
         The label for the x-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"X"` is used.
     y_label :
         The label for the y-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"Y"` is used.
     plot_title :
         The title of the plot.
+        If `None`, no title is added and an existing title on `axis` is kept.
     data_label :
         The label for the data series, used in the legend.
     errorbar_config :
@@ -415,9 +434,7 @@ def plot_errorbar(
     axis = _fig_kwargs_handler(axis=axis, fig_kwargs=figure_kwargs)
     axis.errorbar(x=x, y=y, xerr=x_err, yerr=y_err, label=data_label, **ebc)
 
-    axis.set_xlabel(x_label)
-    axis.set_ylabel(y_label)
-    axis.set_title(plot_title)
+    apply_axis_text(axis=axis, x_label=x_label, y_label=y_label, title=plot_title)
     axis.legend()
 
     return axis
@@ -432,10 +449,10 @@ def plot_two_column_file(
     file_name: str,
     delimiter: str = ",",
     skip_header: bool = False,
-    x_label: str = "X",
-    y_label: str = "Y",
+    x_label: str | None = None,
+    y_label: str | None = None,
     data_label: str = "XY Data",
-    plot_title: str = "XY Plot",
+    plot_title: str | None = None,
     is_scatter: bool = False,
     plot_config: LinePlotConfig | ScatterPlotConfig | dict[str, Any] | None = None,
     figure_kwargs: dict[str, Any] | None = None,
@@ -455,12 +472,15 @@ def plot_two_column_file(
         Default is False.
     x_label :
         The label for the x-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"X"` is used.
     y_label :
         The label for the y-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"Y"` is used.
     data_label :
         The label for the data series, used in the legend.
     plot_title :
         The title of the plot.
+        If `None`, no title is added and an existing title on `axis` is kept.
     is_scatter :
         If `True`, creates a scatter plot; otherwise, creates a line plot.
         Default is `False`.
@@ -518,10 +538,10 @@ def plot_two_column_file(
 def plot_xy(
     x_data: ArrayLike,
     y_data: ArrayLike,
-    x_label: str = "X",
-    y_label: str = "Y",
+    x_label: str | None = None,
+    y_label: str | None = None,
     data_label: str = "XY Data",
-    plot_title: str = "XY Plot",
+    plot_title: str | None = None,
     is_scatter: bool = False,
     plot_config: LinePlotConfig | ScatterPlotConfig | dict[str, Any] | None = None,
     figure_kwargs: dict[str, Any] | None = None,
@@ -537,10 +557,13 @@ def plot_xy(
         The data for the y-axis.
     x_label :
         The label for the x-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"X"` is used.
     y_label :
         The label for the y-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"Y"` is used.
     plot_title :
         The title of the plot.
+        If `None`, no title is added and an existing title on `axis` is kept.
     data_label :
         The label for the data series, used in the legend.
     is_scatter :
@@ -579,7 +602,7 @@ def plot_xy(
         y1_data=y,
         x1y1_label=data_label,
         use_twin_x=False,
-        axis_labels=(x_label, y_label, ""),
+        axis_labels=(x_label, _y_label_or_default(axis=axis, y_label=y_label), ""),
         plot_title=plot_title,
         is_scatter=is_scatter,
         plot_config=plot_config,
@@ -600,11 +623,11 @@ def plot_xyy(
     x_data: ArrayLike,
     y1_data: ArrayLike,
     y2_data: ArrayLike,
-    x_label: str = "X",
-    y1_label: str = r"Y$_1$",
-    y2_label: str = r"Y$_2$",
+    x_label: str | None = None,
+    y1_label: str | None = None,
+    y2_label: str | None = None,
     data_labels: list[str] | tuple[str, ...] | None = None,  # noqa
-    plot_title: str = "XYY Plot",
+    plot_title: str | None = None,
     is_scatter: bool = False,
     plot_config: LinePlotConfig | ScatterPlotConfig | dict[str, Any] | None = None,
     figure_kwargs: dict[str, Any] | None = None,
@@ -622,12 +645,16 @@ def plot_xyy(
         The second set of y-axis data to be plotted against `x_data`.
     x_label :
         The label for the x-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"X"` is used.
     y1_label :
         The label for the first y-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"Y$_1$"` is used.
     y2_label :
         The label for the second y-axis.
+        If `None`, `"Y$_2$"` is used.
     plot_title :
         The title of the plot.
+        If `None`, no title is added and an existing title on `axis` is kept.
     data_labels :
         List or tuple of labels for the data series, used in the legend.
         Default is `(r"X vs. Y$_1$", r"X vs. Y$_2$")`.
@@ -688,11 +715,11 @@ def plot_xxy(
     x1_data: ArrayLike,
     x2_data: ArrayLike,
     y_data: ArrayLike,
-    y_label: str = "Y",
-    x1_label: str = r"X$_1$",
-    x2_label: str = r"X$_2$",
+    y_label: str | None = None,
+    x1_label: str | None = None,
+    x2_label: str | None = None,
     data_labels: list[str] | tuple[str, ...] | None = None,
-    plot_title: str = "",
+    plot_title: str | None = None,
     is_scatter: bool = False,
     plot_config: LinePlotConfig | ScatterPlotConfig | dict[str, Any] | None = None,
     figure_kwargs: dict[str, Any] | None = None,
@@ -710,12 +737,16 @@ def plot_xxy(
         The y-axis data for both plots.
     x1_label :
         The label for the first x-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"X$_1$"` is used.
     x2_label :
         The label for the second x-axis.
+        If `None`, `"X$_2$"` is used.
     y_label :
         The label for the y-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"Y"` is used.
     plot_title :
         The title of the plot.
+        If `None`, no title is added and an existing title on `axis` is kept.
     data_labels :
         List or tuple of labels for the data series, used in the legend.
         Default is `(r"Y vs. X$_1$", r"Y vs. X$_2$")`.
@@ -759,7 +790,11 @@ def plot_xxy(
         x1y1_label=_data_labels[0],
         x2y1_label=_data_labels[1],
         use_twin_x=False,
-        axis_labels=(x1_label, y_label, x2_label),
+        axis_labels=(
+            _x_label_or_default(axis=axis, x_label=x1_label, default=r"X$_1$"),
+            _y_label_or_default(axis=axis, y_label=y_label),
+            x2_label if x2_label is not None else r"X$_2$",
+        ),
         plot_title=plot_title,
         is_scatter=is_scatter,
         plot_config=plot_config,
@@ -780,8 +815,8 @@ def plot_with_dual_axes(
     x1y2_label: str = r"X$_1$ vs. Y$_2$",
     x2y1_label: str = r"X$_2$ vs. Y$_1$",
     use_twin_x: bool = False,
-    axis_labels: list[str] | tuple[str, ...] | None = None,
-    plot_title: str = "DualAxesPlot",
+    axis_labels: list[str | None] | tuple[str | None, ...] | None = None,
+    plot_title: str | None = None,
     is_scatter: bool = False,
     plot_config: LinePlotConfig | ScatterPlotConfig | dict[str, Any] | None = None,
     figure_kwargs: dict[str, Any] | None = None,
@@ -811,9 +846,11 @@ def plot_with_dual_axes(
         Default is `False`.
     axis_labels :
         List or tuple of axis labels in the form `[x_label, y_label1, y_label2]`.
-        Defaults to `["X", r"Y$_1$", r"Y$_2$"]` when not provided.
+        A label that is `None` keeps the existing label on `axis`; otherwise the matching entry of
+        `["X", "Y$_1$", "Y$_2$"]` is used. Leaving out `axis_labels` does this for all three.
     plot_title :
         The title of the plot.
+        If `None`, no title is added and an existing title on `axis` is kept.
     is_scatter :
         If `True`, creates a scatter plot; otherwise, creates a line plot.
         Default is `False`.
@@ -833,7 +870,7 @@ def plot_with_dual_axes(
     tuple[Axes, Axes] or Axes
         A tuple of `(primary_axis, secondary_axis)` when dual axes are used, otherwise a single `Axes`.
     """
-    _axis_labels: list[str] = list(axis_labels) if axis_labels is not None else ["X", r"Y$_1$", r"Y$_2$"]
+    _axis_labels: list[str | None] = list(axis_labels) if axis_labels is not None else [None, None, None]
 
     x1_data, y1_data, x2_data, y2_data = dual_axes_data_validation(
         x1_data=x1_data,
@@ -868,10 +905,9 @@ def plot_with_dual_axes(
 
     ax2 = None
 
-    ax1.set_xlabel(_axis_labels[0])
-    ax1.set_ylabel(_axis_labels[1])
-    if plot_title:
-        ax1.set_title(plot_title)
+    apply_axis_text(axis=ax1, x_label=_axis_labels[0], y_label=_axis_labels[1], title=plot_title, y_default=r"Y$_1$")
+    # the secondary axis is always new, so it has no label to keep
+    secondary_label = _axis_labels[2] if _axis_labels[2] is not None else r"Y$_2$"
 
     dict2 = {
         key: (
@@ -885,13 +921,13 @@ def plot_with_dual_axes(
         ax2.grid(False)  # avoid a second, misaligned grid from the twin axis's own scale
         if y2_data is not None:
             plot_or_scatter(axis=ax2, scatter=is_scatter)(x1_data, y2_data, label=x1y2_label, **dict2)
-            ax2.set_ylabel(_axis_labels[2])
+            ax2.set_ylabel(secondary_label)
 
     elif x2_data is not None:
         ax2 = ax1.twiny()
         ax2.grid(False)  # avoid a second, misaligned grid from the twin axis's own scale
         plot_or_scatter(axis=ax2, scatter=is_scatter)(x2_data, y1_data, label=x2y1_label, **dict2)
-        ax2.set_xlabel(_axis_labels[2])
+        ax2.set_xlabel(secondary_label)
 
     if x1y1_label or x1y2_label or x2y1_label:
         handles, labels = ax1.get_legend_handles_labels()
@@ -915,7 +951,7 @@ def two_subplots(
     x_labels: list[str] | tuple[str, ...] | None = None,
     y_labels: list[str] | tuple[str, ...] | None = None,
     data_labels: list[str] | tuple[str, ...] | None = None,
-    plot_title: str = "TwoSubPlots",
+    plot_title: str | None = None,
     subplot_titles: list[str] | tuple[str, ...] | None = None,
     orientation: str = "h",
     is_scatter: bool = False,
@@ -941,6 +977,7 @@ def two_subplots(
         Defaults to `[r"X$_1$ vs. Y$_1$", r"X$_2$ vs. Y$_2$"]`.
     plot_title :
         The title of the plot.
+        If `None`, the figure gets no title.
     subplot_titles :
         List or tuple of titles for the individual subplots, if required.
     orientation :
@@ -1124,9 +1161,9 @@ def n_plotter(
 
 def plot_density(
     x_data: ArrayLike,
-    x_label: str = "X",
-    y_label: str = "Density",
-    plot_title: str = "Density Plot",
+    x_label: str | None = None,
+    y_label: str | None = None,
+    plot_title: str | None = None,
     data_label: str | None = None,
     hist_config: HistogramConfig | dict[str, Any] | None = None,
     figure_kwargs: dict[str, Any] | None = None,
@@ -1141,10 +1178,13 @@ def plot_density(
         The data array used for generating the density plot.
     x_label :
         The label for the x-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"X"` is used.
     y_label :
         The label for the y-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"Density"` is used.
     plot_title :
         The title of the plot.
+        If `None`, no title is added and an existing title on `axis` is kept.
     data_label :
         The label for the data series, used in the legend.
     hist_config :
@@ -1194,9 +1234,9 @@ def plot_density(
 
 def plot_hist(
     x_data: ArrayLike,
-    x_label: str = "X",
-    y_label: str = "Counts",
-    plot_title: str = "Histogram",
+    x_label: str | None = None,
+    y_label: str | None = None,
+    plot_title: str | None = None,
     data_label: str | None = None,
     hist_config: HistogramConfig | dict[str, Any] | None = None,
     figure_kwargs: dict[str, Any] | None = None,
@@ -1211,10 +1251,14 @@ def plot_hist(
         Array or sequence of data points to be histogrammed.
     x_label :
         The label for the x-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"X"` is used.
     y_label :
         The label for the y-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"Counts"` is used, or `"Density"` for a
+        density histogram.
     plot_title :
         The title of the plot.
+        If `None`, no title is added and an existing title on `axis` is kept.
     data_label :
         The label for the data series, used in the legend.
     hist_config :
@@ -1248,9 +1292,13 @@ def plot_hist(
     axis = _fig_kwargs_handler(axis=axis, fig_kwargs=figure_kwargs)
     axis.hist(x=x, label=data_label, **hist_config)
 
-    axis.set_xlabel(x_label)
-    axis.set_ylabel("Density" if hist_config.get("density") else y_label)
-    axis.set_title(plot_title)
+    apply_axis_text(
+        axis=axis,
+        x_label=x_label,
+        y_label=y_label,
+        title=plot_title,
+        y_default="Density" if hist_config.get("density") else "Counts",
+    )
 
     if data_label:
         axis.legend()
@@ -1261,9 +1309,9 @@ def plot_hist(
 def plot_bar(
     x_data: ArrayLike,
     y_data: ArrayLike,
-    plot_title: str = "Bar Plot",
-    x_label: str = "X",
-    y_label: str = "Y",
+    plot_title: str | None = None,
+    x_label: str | None = None,
+    y_label: str | None = None,
     bar_config: BarPlotConfig | dict[str, Any] | None = None,
     figure_kwargs: dict[str, Any] | None = None,
     axis: Axes | None = None,
@@ -1278,10 +1326,13 @@ def plot_bar(
         The data for the y-axis values of the bar plot.
     plot_title :
         The title of the plot.
+        If `None`, no title is added and an existing title on `axis` is kept.
     x_label :
         The label for the x-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"X"` is used.
     y_label :
         The label for the y-axis.
+        If `None`, an existing label on `axis` is kept; otherwise `"Y"` is used.
     bar_config :
         The configuration options for the bar plot.
         If a dictionary is provided, it will be converted to a `BarPlotConfig`.
@@ -1312,9 +1363,9 @@ def plot_bar(
 def plot_barh(
     x_data: ArrayLike,
     y_data: ArrayLike,
-    plot_title: str = "Horizontal Bar Plot",
-    x_label: str = "X",
-    y_label: str = "Y",
+    plot_title: str | None = None,
+    x_label: str | None = None,
+    y_label: str | None = None,
     bar_config: BarPlotConfig | dict[str, Any] | None = None,
     figure_kwargs: dict[str, Any] | None = None,
     axis: Axes | None = None,
@@ -1329,10 +1380,13 @@ def plot_barh(
         The bar lengths (widths), drawn along the x-axis.
     plot_title :
         The title of the plot.
+        If `None`, no title is added and an existing title on `axis` is kept.
     x_label :
         The label for the category axis (displayed on the y-axis).
+        If `None`, an existing label on `axis` is kept; otherwise `"X"` is used.
     y_label :
         The label for the value axis (displayed on the x-axis).
+        If `None`, an existing label on `axis` is kept; otherwise `"Y"` is used.
     bar_config :
         The configuration options for the bar plot.
         If a dictionary is provided, it will be converted to a `BarPlotConfig`.
@@ -1394,11 +1448,9 @@ def _bar_plot(x_data, y_data, x_label, y_label, plot_title, figure_kwargs, bar_c
         bar_fn(x_data, y_data, **b_config)
 
     if is_bar:
-        axis.set_xlabel(x_label)
-        axis.set_ylabel(y_label)
+        apply_axis_text(axis=axis, x_label=x_label, y_label=y_label, title=plot_title)
     else:
-        axis.set_xlabel(y_label)
-        axis.set_ylabel(x_label)
-    axis.set_title(plot_title)
+        # the category axis is vertical, so `x_label` and its default belong on the y-axis
+        apply_axis_text(axis=axis, x_label=y_label, y_label=x_label, title=plot_title, x_default="Y", y_default="X")
 
     return axis

@@ -11,7 +11,7 @@ cycler==0.12.1
     # via matplotlib
 fonttools==4.65.0 ; python_full_version < '3.11'
     # via matplotlib
-fonttools==4.68.0 ; python_full_version >= '3.11'
+fonttools==4.69.1 ; python_full_version >= '3.11'
     # via matplotlib
 kiwisolver==1.5.1
     # via matplotlib
@@ -34,13 +34,13 @@ numpy==2.5.5 ; python_full_version >= '3.12'
     #   contourpy
     #   matplotlib
     #   plotez
-packaging==26.3
+packaging==26.4
     # via matplotlib
 pillow==12.3.0 ; python_full_version < '3.11'
     # via matplotlib
 pillow==13.0.0 ; python_full_version >= '3.11'
     # via matplotlib
-pyparsing==3.3.3
+pyparsing==3.3.4
     # via matplotlib
 python-dateutil==3.0.0 ; python_full_version < '3.11'
     # via matplotlib

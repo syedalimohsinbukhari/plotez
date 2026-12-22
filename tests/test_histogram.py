@@ -66,7 +66,7 @@ class TestPlotHistLabels:
 
         assert ax.get_xlabel() == "X"
         assert ax.get_ylabel() == "Counts"
-        assert ax.get_title() == "Histogram"
+        assert ax.get_title() == ""
 
     def test_auto_label_with_density_sets_ylabel_to_density(self, histogram_data):
         """Test that auto_label=True sets y_label to Density when density=True."""

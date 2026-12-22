@@ -173,7 +173,7 @@ class TestPlotDensity:
         """Axis labels and title are forwarded correctly."""
         ax = plot_density(data, x_label="Value", y_label="PDF", plot_title="My Density")
         assert ax.get_xlabel() == "Value"
-        # y_label is overridden internally to 'Density' by plot_hist; check title
+        assert ax.get_ylabel() == "PDF"
         assert ax.get_title() == "My Density"
 
     def test_data_label_creates_legend(self, data):

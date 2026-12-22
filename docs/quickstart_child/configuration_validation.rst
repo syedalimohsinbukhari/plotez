@@ -137,6 +137,29 @@ counts before plotting.
 
 ----
 
+Labels on an Existing Axis
+--------------------------
+
+PlotEZ fills in what is missing, but never replaces what is there. When you draw on your own ``axis``:
+
+* a label or title you leave out (or pass as ``None``) keeps the text already on the axis, including its font size and
+  position. An axis label that is still empty gets the default; an empty title stays empty.
+* a string always wins, and ``""`` blanks the label or title.
+
+.. code-block:: python
+
+   import matplotlib.pyplot as plt
+   from plotez import plot_errorband, plot_xy
+
+   fig, ax = plt.subplots()
+   plot_xy(x, y, x_label="Time (s)", y_label="Signal", plot_title="Run 12", axis=ax)
+   plot_errorband(x, y, y_lower=y - 0.1, y_upper=y + 0.1, axis=ax)  # keeps all three
+
+An empty label cannot be told apart from one blanked on purpose, so pass ``""`` again on each call that should leave it
+blank. ``n_plotter`` and ``two_subplots`` create their own figure, so there is nothing to keep.
+
+----
+
 Label Collections
 -----------------
 

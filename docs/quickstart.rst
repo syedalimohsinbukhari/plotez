@@ -25,6 +25,7 @@ Minimal Example
 
 The absolute minimum code to produce a labeled plot.
 Pass ``x_label``, ``y_label``, and ``plot_title`` for axis and title labels.
+Axis labels you leave out get a short default (``X``, ``Y``, ``Counts``, ...); there is no default title.
 
 .. literalinclude:: ../examples/rtd_images/RTD_E1_simple.py
    :language: python
