@@ -269,12 +269,12 @@ y = np.sin(x)
 y_lower = y - 0.2
 y_upper = y + 0.2
 
-# `ebc` as a proxy to `ErrorBandConfig`: it uses conventional matplotlib
-# parameter names
+# `ebc` as a proxy to `ErrorBandConfig`:
+# `ebc` uses conventional matplotlib parameter names
 band_config = ebc(c="darkblue", alpha=0.25)
 
-# `lpc` as a proxy to `LinePlotConfig`: it uses conventional matplotlib
-# parameter names
+# `lpc` as a proxy to `LinePlotConfig`:
+# `lpc` uses conventional matplotlib parameter names
 plot_config = lpc(c="gold", lw=2, ls="--", marker="o", ms=5, mec="k")
 
 # Pass the configurations to the `plot_errorband` function
@@ -413,12 +413,14 @@ y_err = 0.2 * rng.random(size=y.shape)
 
 fig = plt.figure(figsize=(15, 4.5))
 
-# plotez does not auto-apply its style on import by default. Set
-# PLOTEZ_AUTO_STYLE=1 (or "true"/"yes") before `import plotez` to opt in
-# globally instead of calling enable_style() at runtime, as shown below.
-# Each axes below is created right after its style call -- matplotlib snapshots
-# rcParams like `axes.grid`/`font.family` onto an Axes at creation time, so
-# creating every panel upfront would make them all look identical regardless.
+# plotez does not auto-apply its style on import by default.
+# Set `PLOTEZ_AUTO_STYLE=1` (or "true"/"yes") before `import plotez` to opt in
+# globally instead of calling `enable_style()` at runtime.
+#
+# Matplotlib fixes an axes' style when it is created, so each one below is
+# created right after its style call. Creating them all upfront would make
+# them look identical.
+
 ax1 = fig.add_subplot(1, 3, 1)
 plot_errorbar(
     x,

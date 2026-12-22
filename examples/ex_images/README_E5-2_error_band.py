@@ -10,12 +10,12 @@ y = np.sin(x)
 y_lower = y - 0.2
 y_upper = y + 0.2
 
-# `ebc` as a proxy to `ErrorBandConfig`: it uses conventional matplotlib
-# parameter names
+# `ebc` as a proxy to `ErrorBandConfig`:
+# `ebc` uses conventional matplotlib parameter names
 band_config = ebc(c="darkblue", alpha=0.25)
 
-# `lpc` as a proxy to `LinePlotConfig`: it uses conventional matplotlib
-# parameter names
+# `lpc` as a proxy to `LinePlotConfig`:
+# `lpc` uses conventional matplotlib parameter names
 plot_config = lpc(c="gold", lw=2, ls="--", marker="o", ms=5, mec="k")
 
 # Pass the configurations to the `plot_errorband` function
