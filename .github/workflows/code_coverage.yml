@@ -51,3 +51,4 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_SECRET_PLOTEZ }}
           files: junit.xml
+          report_type: test_results

@@ -29,7 +29,7 @@ numpy==2.4.6 ; python_full_version == '3.11.*'
     #   contourpy
     #   matplotlib
     #   plotez
-numpy==2.5.5 ; python_full_version >= '3.12'
+numpy==2.6.0 ; python_full_version >= '3.12'
     # via
     #   contourpy
     #   matplotlib
